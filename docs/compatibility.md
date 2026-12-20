@@ -31,8 +31,9 @@ Component support is client-specific: the portable Agent Plugins format covers
 skills and MCP server configuration, while agents, hooks, and other features
 can require client-specific packaging.
 
-References: [VS Code plugin reference](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference),
-[Copilot CLI marketplaces](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-marketplace),
-[Claude Code marketplaces](https://code.claude.com/docs/en/plugins/create-marketplace),
-[Cursor plugins](https://cursor.com/docs/plugins), and
-[OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins).
+Installation references: [VS Code agent plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins),
+[Copilot CLI marketplaces and plugins](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing),
+[Claude Code plugins](https://code.claude.com/docs/en/plugins/install),
+[Cursor plugins](https://cursor.com/docs/plugins),
+[Codex plugin installation example](https://developers.openai.com/learn/developers-codex-plugin),
+and [ChatGPT plugins](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).

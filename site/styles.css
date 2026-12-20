@@ -88,7 +88,7 @@ input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid 
 .compatibility-status { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .1em; }
 .compatibility-section { max-width: 850px; }
 .compatibility-section h3 { margin-top: 30px; }
-.compatibility-section a, .access-note a { color: var(--accent); }
+.compatibility-card a, .compatibility-section a, .access-note a { color: var(--accent); }
 .compatibility-section pre { overflow-x: auto; padding: 18px; border: 1px solid #384034; background: #1c211b; color: var(--text); font-size: 13px; line-height: 1.7; }
 footer { border-top: 1px solid var(--line); }
 .footer-inner { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 15px; color: #929b8c; font-size: 11px; letter-spacing: .03em; }
