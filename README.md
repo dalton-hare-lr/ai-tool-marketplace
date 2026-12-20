@@ -50,9 +50,10 @@ host environment.
 
 ## Marketplace website
 
-The static website lives in `site/` and reads the root `catalog.json`. To preview
-it locally from the repository root, stage the public files in a temporary
-directory and serve them:
+The static website lives in `site/` and reads the root `catalog.json`. It includes
+a [client compatibility page](https://dalton-hare-lr.github.io/ai-tool-marketplace/compatibility.html).
+To preview the site locally from the repository root, stage the public files in
+a temporary directory and serve them:
 
 ```sh
 site_dir="$(mktemp -d)"

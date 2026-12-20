@@ -4,6 +4,9 @@ The shared catalog generates marketplace indexes for Copilot, Claude Code, and
 OpenAI clients. A generated index is not proof that every client can install or
 run every plugin.
 
+When updating these statuses, also update the marketplace site's
+[`compatibility.html`](../site/compatibility.html).
+
 | Client | Current status |
 | --- | --- |
 | GitHub Copilot CLI | Marketplace registration, browsing, and installation of both plugins tested from local and GitHub repositories using CLI 1.0.128. |

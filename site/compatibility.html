@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See which AI clients have been tested with the AI Tool Marketplace.">
+  <meta name="color-scheme" content="dark">
+  <title>Compatibility | AI Tool Marketplace</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="AI Tool Marketplace home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>AI TOOL <strong>MARKETPLACE</strong></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="./">Catalog</a>
+        <a class="header-link" href="https://github.com/dalton-hare-lr/ai-tool-marketplace">View repository <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell compatibility">
+    <p class="eyebrow">MADE TO WORK TOGETHER</p>
+    <h1>Find your <em>fit.</em></h1>
+    <p class="compatibility-intro">The marketplace is designed for multiple AI clients. A prepared format does not guarantee that a client can install or run every plugin.</p>
+
+    <section aria-labelledby="clients-title">
+      <h2 id="clients-title">Client compatibility</h2>
+      <div class="compatibility-grid">
+        <article class="compatibility-card">
+          <p class="compatibility-status">TESTED</p>
+          <h3>GitHub Copilot CLI</h3>
+          <p>Marketplace registration, browsing, and installation of both plugins were tested from local and GitHub repositories with CLI 1.0.128.</p>
+        </article>
+        <article class="compatibility-card">
+          <p class="compatibility-status">TESTED</p>
+          <h3>Claude Code</h3>
+          <p>Local and GitHub registration, installation of the marketplace management plugin, and discovery of its two skills were tested with Claude Code 2.1.353. Directory-profile validation still reports metadata and icon warnings.</p>
+        </article>
+        <article class="compatibility-card">
+          <p class="compatibility-status">PREPARED · NOT YET TESTED</p>
+          <h3>VS Code / GitHub Copilot</h3>
+          <p>Portable plugin and marketplace formats are prepared, but installation has not yet been tested in VS Code. Availability depends on client version and configuration.</p>
+        </article>
+        <article class="compatibility-card">
+          <p class="compatibility-status">PREPARED · NOT YET TESTED</p>
+          <h3>Cursor</h3>
+          <p>The portable Agent Plugins format is prepared; installation and marketplace import have not yet been tested. Marketplace options may depend on plan and configuration.</p>
+        </article>
+        <article class="compatibility-card">
+          <p class="compatibility-status">PREPARED · NOT YET TESTED</p>
+          <h3>OpenAI Codex and ChatGPT</h3>
+          <p>A repository-scoped marketplace index is prepared; discovery and installation have not yet been tested. Public directory submission is separate.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="compatibility-section" aria-labelledby="install-title">
+      <h2 id="install-title">Get started</h2>
+      <h3>GitHub Copilot CLI</h3>
+      <pre><code>copilot plugin marketplace add dalton-hare-lr/ai-tool-marketplace
+copilot plugin install summarize-changes@ai-tool-marketplace</code></pre>
+      <h3>Claude Code</h3>
+      <pre><code>claude plugin marketplace add dalton-hare-lr/ai-tool-marketplace
+claude plugin install managing-ai-tool-marketplace@ai-tool-marketplace</code></pre>
+      <p>For VS Code, add the repository in the Agent Customizations editor or configure <code>chat.plugins.marketplaces</code>, then browse in a compatible Copilot session. The example skill can also be <a href="https://github.com/dalton-hare-lr/ai-tool-marketplace#copy-the-skill-manually">copied manually</a>.</p>
+      <p>Component support varies by client. The portable Agent Plugins format covers skills and MCP server configuration; agents, hooks, and other features may require client-specific packaging.</p>
+      <p>See the <a href="https://github.com/dalton-hare-lr/ai-tool-marketplace/blob/main/docs/compatibility.md">compatibility documentation</a> for details and links to client references.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <div><span class="footer-mark" aria-hidden="true">✳</span> AI TOOL MARKETPLACE</div>
+      <span>A growing collection for the way you work. · <a href="LICENSE">MIT License</a></span>
+    </div>
+  </footer>
+</body>
+</html>
