@@ -18,6 +18,9 @@ class SyncCatalogTests(unittest.TestCase):
         (self.root / "scripts").mkdir()
         shutil.copy(SOURCE_ROOT / "scripts/sync_catalog.py", self.root / "scripts")
         self.catalog = json.loads((SOURCE_ROOT / "catalog.json").read_text())
+        self.catalog["tools"] = [
+            tool for tool in self.catalog["tools"] if tool["id"] == "summarize-changes"
+        ]
         self.skill = self.root / "plugins/summarize-changes/skills/summarize-changes/SKILL.md"
         self.skill.parent.mkdir(parents=True)
         self.skill.write_text("---\nname: summarize-changes\n---\n")
@@ -68,6 +71,25 @@ class SyncCatalogTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         manifest = self.read_json("plugins/summarize-changes/plugin.json")
         self.assertEqual(manifest["extensions"], extensions)
+
+    def test_plugin_can_contain_a_differently_named_skill(self):
+        skill = self.root / "plugins/marketplace-manager/skills/supporting-copilot/SKILL.md"
+        skill.parent.mkdir(parents=True)
+        skill.write_text("---\nname: supporting-copilot\n---\n")
+        self.catalog["tools"].append({
+            "id": "marketplace-manager",
+            "name": "Marketplace Manager",
+            "type": "skill",
+            "version": "0.1.0",
+            "category": "Productivity",
+            "description": "Maintain a marketplace.",
+            "path": "plugins/marketplace-manager",
+        })
+        self.save_catalog()
+        result = self.sync()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        index = self.read_json(".github/plugin/marketplace.json")
+        self.assertEqual(index["plugins"][1]["source"], "./plugins/marketplace-manager")
 
     def test_rejects_invalid_catalog_before_writing(self):
         self.catalog["tools"].append(dict(self.catalog["tools"][0]))

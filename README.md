@@ -17,6 +17,7 @@ and plugin manifests use the respective client formats.
 | Tool | Type | Description |
 | --- | --- | --- |
 | [summarize-changes](plugins/summarize-changes/) | Agent skill | Summarize changes in a working tree or a specified comparison. |
+| [managing-ai-tool-marketplace](plugins/managing-ai-tool-marketplace/) | Agent skill | Maintain marketplace plugins and GitHub Copilot compatibility. |
 
 ## Running candidate list
 
@@ -70,11 +71,13 @@ configured, run **Publish marketplace** from the repository's Actions tab.
 
 ## Install a plugin
 
-For GitHub Copilot CLI:
+For GitHub Copilot CLI, register the marketplace and install either or both
+plugins:
 
 ```sh
 copilot plugin marketplace add dalton-hare-lr/ai-tool-marketplace
 copilot plugin install summarize-changes@ai-tool-marketplace
+copilot plugin install managing-ai-tool-marketplace@ai-tool-marketplace
 ```
 
 In VS Code, add `dalton-hare-lr/ai-tool-marketplace` in the Agent

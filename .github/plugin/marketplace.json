@@ -9,6 +9,12 @@
       "description": "Summarize changes in a working tree or a specified comparison.",
       "version": "0.1.0",
       "source": "./plugins/summarize-changes"
+    },
+    {
+      "name": "managing-ai-tool-marketplace",
+      "description": "Maintain marketplace plugins and GitHub Copilot compatibility.",
+      "version": "0.1.0",
+      "source": "./plugins/managing-ai-tool-marketplace"
     }
   ]
 }
