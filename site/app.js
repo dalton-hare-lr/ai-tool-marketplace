@@ -53,12 +53,9 @@ function render() {
     link.className = "card-link";
     link.href = `${repositoryUrl}/tree/main/${tool.path.split("/").map(encodeURIComponent).join("/")}`;
     link.textContent = "View tool ↗";
-    const access = document.createElement("span");
-    access.className = "card-access";
-    access.textContent = "GITHUB ACCESS REQUIRED";
     const bottom = document.createElement("div");
     bottom.className = "card-bottom";
-    bottom.append(link, access);
+    bottom.append(link);
     card.append(top, title, description, bottom);
     list.append(card);
   }
