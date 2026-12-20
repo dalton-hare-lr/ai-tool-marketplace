@@ -72,10 +72,13 @@ class SyncCatalogTests(unittest.TestCase):
         manifest = self.read_json("plugins/summarize-changes/plugin.json")
         self.assertEqual(manifest["extensions"], extensions)
 
-    def test_plugin_can_contain_a_differently_named_skill(self):
+    def test_plugin_can_contain_multiple_differently_named_skills(self):
         skill = self.root / "plugins/marketplace-manager/skills/supporting-copilot/SKILL.md"
         skill.parent.mkdir(parents=True)
         skill.write_text("---\nname: supporting-copilot\n---\n")
+        second_skill = self.root / "plugins/marketplace-manager/skills/supporting-claude-code/SKILL.md"
+        second_skill.parent.mkdir(parents=True)
+        second_skill.write_text("---\nname: supporting-claude-code\n---\n")
         self.catalog["tools"].append({
             "id": "marketplace-manager",
             "name": "Marketplace Manager",
@@ -90,6 +93,7 @@ class SyncCatalogTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         index = self.read_json(".github/plugin/marketplace.json")
         self.assertEqual(index["plugins"][1]["source"], "./plugins/marketplace-manager")
+        self.assertEqual(len(index["plugins"]), 2)
 
     def test_rejects_invalid_catalog_before_writing(self):
         self.catalog["tools"].append(dict(self.catalog["tools"][0]))

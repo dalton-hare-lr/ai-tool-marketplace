@@ -12,8 +12,8 @@
     },
     {
       "name": "managing-ai-tool-marketplace",
-      "description": "Maintain marketplace plugins and GitHub Copilot compatibility.",
-      "version": "0.1.1",
+      "description": "Maintain marketplace plugins and GitHub Copilot and Claude Code compatibility.",
+      "version": "0.2.0",
       "source": "./plugins/managing-ai-tool-marketplace"
     }
   ]

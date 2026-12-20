@@ -17,7 +17,7 @@ and plugin manifests use the respective client formats.
 | Tool | Type | Description |
 | --- | --- | --- |
 | [summarize-changes](plugins/summarize-changes/) | Agent skill | Summarize changes in a working tree or a specified comparison. |
-| [managing-ai-tool-marketplace](plugins/managing-ai-tool-marketplace/) | Agent skill | Maintain marketplace plugins and GitHub Copilot compatibility. |
+| [managing-ai-tool-marketplace](plugins/managing-ai-tool-marketplace/) | Agent skills | Maintain marketplace plugins and GitHub Copilot and Claude Code compatibility. |
 
 ## Running candidate list
 
@@ -78,6 +78,13 @@ plugins:
 copilot plugin marketplace add dalton-hare-lr/ai-tool-marketplace
 copilot plugin install summarize-changes@ai-tool-marketplace
 copilot plugin install managing-ai-tool-marketplace@ai-tool-marketplace
+```
+
+For Claude Code:
+
+```sh
+claude plugin marketplace add dalton-hare-lr/ai-tool-marketplace
+claude plugin install managing-ai-tool-marketplace@ai-tool-marketplace
 ```
 
 In VS Code, add `dalton-hare-lr/ai-tool-marketplace` in the Agent
