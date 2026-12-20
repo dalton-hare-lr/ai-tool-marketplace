@@ -13,8 +13,8 @@
     },
     {
       "name": "managing-ai-tool-marketplace",
-      "description": "Maintain marketplace plugins and GitHub Copilot and Claude Code compatibility.",
-      "version": "0.2.2",
+      "description": "Maintain marketplace plugins and GitHub Copilot, Claude Code, and ChatGPT compatibility.",
+      "version": "0.3.0",
       "source": "./plugins/managing-ai-tool-marketplace",
       "license": "MIT"
     }

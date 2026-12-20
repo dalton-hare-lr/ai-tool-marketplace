@@ -13,8 +13,8 @@ files and Claude Code documentation before making changes.
 
 Claude Code 2.1.353 validated the marketplace and the management plugin,
 registered local and GitHub marketplaces, installed the management plugin, and
-listed both management skills. Marketplace validation reported missing
-marketplace description and plugin author information. Directory-profile
+listed the two management skills available at the time. Marketplace validation
+reported missing marketplace description and plugin author information. Directory-profile
 validation passes with the MIT licenses but warns about missing icons. Directory
 submission is separate from marketplace installation and may include additional
 safety and policy review. Consult `docs/compatibility.md` for current results.
@@ -81,7 +81,7 @@ claude plugin list
 ```
 
 In an interactive Claude Code session, the corresponding commands begin with
-`/plugin`. Verify both management skills appear in the plugin's component
+`/plugin`. Verify the management skills appear in the plugin's component
 inventory and test the requested behavior before claiming support. Installed
 plugins are cached; check Claude Code's update and restart instructions when
 testing a new version.

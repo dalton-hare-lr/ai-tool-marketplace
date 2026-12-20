@@ -50,6 +50,7 @@ class SyncCatalogTests(unittest.TestCase):
             self.assertEqual(index["plugins"][0]["license"], tool["license"])
         openai = self.read_json(".agents/plugins/marketplace.json")
         self.assertEqual(openai["plugins"][0]["source"]["path"], "./" + tool["path"])
+        self.assertEqual(openai["interface"]["displayName"], self.catalog["marketplace"]["displayName"])
         for suffix in ("plugin.json", ".claude-plugin/plugin.json"):
             manifest = self.read_json(f"{tool['path']}/{suffix}")
             self.assertEqual(manifest["name"], tool["id"])
@@ -57,6 +58,17 @@ class SyncCatalogTests(unittest.TestCase):
             self.assertEqual(manifest["version"], tool["version"])
             self.assertEqual(manifest["license"], tool["license"])
         self.assertEqual(self.sync("--check").returncode, 0)
+
+    def test_chatgpt_skill_is_packaged_in_the_openai_marketplace(self):
+        index = json.loads((SOURCE_ROOT / ".agents/plugins/marketplace.json").read_text())
+        plugin = next(entry for entry in index["plugins"] if entry["name"] == "managing-ai-tool-marketplace")
+        self.assertEqual(plugin["source"]["source"], "local")
+        plugin_dir = SOURCE_ROOT / plugin["source"]["path"]
+        manifest = json.loads((plugin_dir / "plugin.json").read_text())
+        self.assertEqual(manifest["name"], plugin["name"])
+        skill = (plugin_dir / "skills/supporting-chatgpt/SKILL.md").read_text()
+        self.assertTrue(skill.startswith("---\nname: supporting-chatgpt\n"))
+        self.assertIn("\ndescription: ", skill.split("---", 2)[1])
 
     def test_does_not_invent_license_for_other_plugins(self):
         del self.catalog["tools"][0]["license"]

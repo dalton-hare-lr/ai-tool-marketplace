@@ -35,13 +35,13 @@
         <article class="compatibility-card">
           <p class="compatibility-status">TESTED</p>
           <h3>GitHub Copilot CLI</h3>
-          <p>Marketplace registration, browsing, and installation of both plugins were tested from local and GitHub repositories with CLI 1.0.128.</p>
+          <p>Marketplace registration, browsing, and installation of both plugins were tested from local and GitHub repositories with CLI 1.0.128. The updated management plugin 0.3.0 was installed locally and reported three skills.</p>
           <p><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">Copilot CLI marketplace and plugin setup ↗</a></p>
         </article>
         <article class="compatibility-card">
           <p class="compatibility-status">TESTED</p>
           <h3>Claude Code</h3>
-          <p>Local and GitHub registration, installation of the marketplace management plugin, and discovery of its two skills were tested with Claude Code 2.1.353. Directory-profile validation still reports metadata and icon warnings.</p>
+          <p>Local and GitHub registration, installation of the marketplace management plugin, and discovery of its two skills at the time were tested with Claude Code 2.1.353. Its newer ChatGPT skill has not been tested. Directory-profile validation still reports metadata and icon warnings.</p>
           <p><a href="https://code.claude.com/docs/en/plugins/install">Claude Code marketplace and plugin setup ↗</a></p>
         </article>
         <article class="compatibility-card">
@@ -58,10 +58,16 @@
         </article>
         <article class="compatibility-card">
           <p class="compatibility-status">PREPARED · NOT YET TESTED</p>
-          <h3>OpenAI Codex and ChatGPT</h3>
-          <p>A repository-scoped marketplace index is prepared; discovery and installation have not yet been tested. Public directory submission is separate.</p>
-          <p><a href="https://developers.openai.com/learn/developers-codex-plugin">Codex plugin installation example ↗</a><br>
-          <a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt">ChatGPT plugin installation guide ↗</a></p>
+          <h3>ChatGPT</h3>
+          <p>The repository has an index and portable plugins prepared for the documented desktop marketplace format. Discovery, installation, skill use, and updates have not yet been tested in ChatGPT. Web uploads and public directory submission are separate.</p>
+          <p><a href="https://learn.chatgpt.com/docs/skills-and-plugins">ChatGPT skills and plugins ↗</a><br>
+          <a href="https://developers.openai.com/plugins/build/plugins">OpenAI marketplace packaging ↗</a></p>
+        </article>
+        <article class="compatibility-card">
+          <p class="compatibility-status">PREPARED · NOT YET TESTED</p>
+          <h3>OpenAI Codex</h3>
+          <p>A repository-scoped marketplace index is prepared; discovery and installation have not yet been tested.</p>
+          <p><a href="https://developers.openai.com/learn/developers-codex-plugin">Codex plugin installation example ↗</a></p>
         </article>
       </div>
     </section>
@@ -74,6 +80,9 @@ copilot plugin install summarize-changes@ai-tool-marketplace</code></pre>
       <h3>Claude Code</h3>
       <pre><code>claude plugin marketplace add dalton-hare-lr/ai-tool-marketplace
 claude plugin install managing-ai-tool-marketplace@ai-tool-marketplace</code></pre>
+      <h3>ChatGPT desktop</h3>
+      <p>Clone this repository and make it available as a project in a supported desktop client. OpenAI documents restarting the app, opening the Plugins Directory, and choosing a repository marketplace; look for <strong>AI Tool Marketplace</strong> and try installing a plugin. This flow has not yet been tested with this repository, and availability may depend on the client and account.</p>
+      <p>A local marketplace is separate from the public plugin directory. A skill does not automatically grant access to local files, Git, or Python.</p>
       <p>For VS Code, add the repository in the Agent Customizations editor or configure <code>chat.plugins.marketplaces</code>, then browse in a compatible Copilot session. The example skill can also be <a href="https://github.com/dalton-hare-lr/ai-tool-marketplace#copy-the-skill-manually">copied manually</a>.</p>
       <p>Component support varies by client. The portable Agent Plugins format covers skills and MCP server configuration; agents, hooks, and other features may require client-specific packaging.</p>
       <p>See the <a href="https://github.com/dalton-hare-lr/ai-tool-marketplace/blob/main/docs/compatibility.md">compatibility documentation</a> for details and links to client references.</p>

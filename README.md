@@ -19,7 +19,7 @@ and plugin manifests use the respective client formats.
 | Tool | Type | Description |
 | --- | --- | --- |
 | [summarize-changes](plugins/summarize-changes/) | Agent skill | Summarize changes in a working tree or a specified comparison. |
-| [managing-ai-tool-marketplace](plugins/managing-ai-tool-marketplace/) | Agent skills | Maintain marketplace plugins and GitHub Copilot and Claude Code compatibility. |
+| [managing-ai-tool-marketplace](plugins/managing-ai-tool-marketplace/) | Agent skills | Maintain marketplace plugins and GitHub Copilot, Claude Code, and ChatGPT compatibility. |
 
 ## Running candidate list
 
@@ -97,6 +97,14 @@ Customizations editor's marketplace settings, then browse for
 `summarize-changes`. Plugin availability depends on the selected agent and
 client configuration. See [client compatibility](docs/compatibility.md) for
 other clients and testing status.
+
+For ChatGPT desktop, OpenAI documents repository-scoped marketplaces. Clone
+this repository, make it available as a project in a supported desktop client,
+restart the app, and look for **AI Tool Marketplace** in the Plugins Directory.
+Browse and install the desired plugin. This flow has not yet been tested with
+this repository, and availability may depend on the client and account. See
+[OpenAI's packaging guide](https://developers.openai.com/plugins/build/plugins).
+This local marketplace is separate from ChatGPT's public plugin directory.
 
 ## Copy the skill manually
 

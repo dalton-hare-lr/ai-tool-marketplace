@@ -9,11 +9,12 @@ When updating these statuses, also update the marketplace site's
 
 | Client | Current status |
 | --- | --- |
-| GitHub Copilot CLI | Marketplace registration, browsing, and installation of both plugins tested from local and GitHub repositories using CLI 1.0.128. |
+| GitHub Copilot CLI | Marketplace registration, browsing, and installation of both plugins tested from local and GitHub repositories using CLI 1.0.128. The updated management plugin 0.3.0 was installed locally and reported three skills. |
 | VS Code / GitHub Copilot | Portable plugin and marketplace formats prepared; installation not yet tested in VS Code. |
-| Claude Code | Marketplace and management plugin validated; local and GitHub registration, installation, and discovery of both management skills tested with Claude Code 2.1.353. Directory-profile validation passes with MIT licenses; warnings remain for the marketplace description, plugin authors, and icons. |
+| Claude Code | Marketplace and management plugin validated; local and GitHub registration, installation, and discovery of the two management skills then available tested with Claude Code 2.1.353. The newer ChatGPT skill has not been tested. Directory-profile validation passes with MIT licenses; warnings remain for the marketplace description, plugin authors, and icons. |
 | Cursor | Portable Agent Plugins format prepared; installation and marketplace import not yet tested. Cursor marketplace options may depend on plan and configuration. |
-| OpenAI Codex and ChatGPT | Repository-scoped marketplace index prepared from the documented format; discovery and installation not yet tested. Public directory submission is separate. |
+| ChatGPT | Repository-scoped marketplace index and portable plugin manifests prepared for the documented desktop format. Discovery, installation, skill use, and updates have not been tested in ChatGPT; web uploads are also untested. Public directory submission is separate. |
+| OpenAI Codex | Repository-scoped marketplace index prepared from the documented format; discovery and installation have not yet been tested. |
 
 Use `copilot plugin marketplace add dalton-hare-lr/ai-tool-marketplace` and
 `copilot plugin install summarize-changes@ai-tool-marketplace` to register and
@@ -26,6 +27,13 @@ For Claude Code, register the repository with
 `claude plugin marketplace add dalton-hare-lr/ai-tool-marketplace`, then run
 `claude plugin install managing-ai-tool-marketplace@ai-tool-marketplace`.
 
+For ChatGPT desktop, clone this repository and make it available as a project.
+OpenAI documents restarting the app and selecting a repository marketplace in the
+Plugins Directory; try **AI Tool Marketplace** there. This path remains
+unverified for this repository and may depend on the client and account. Web
+plugin or skill uploads are separate options and have not been tested here.
+Plugin skills do not grant access to local repositories, Git, or Python.
+
 The example skill can also be copied manually as described in the README.
 Component support is client-specific: the portable Agent Plugins format covers
 skills and MCP server configuration, while agents, hooks, and other features
@@ -36,4 +44,6 @@ Installation references: [VS Code agent plugins](https://code.visualstudio.com/d
 [Claude Code plugins](https://code.claude.com/docs/en/plugins/install),
 [Cursor plugins](https://cursor.com/docs/plugins),
 [Codex plugin installation example](https://developers.openai.com/learn/developers-codex-plugin),
-and [ChatGPT plugins](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+[ChatGPT skills and plugins](https://learn.chatgpt.com/docs/skills-and-plugins),
+[OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins), and
+[ChatGPT plugins](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "managing-ai-tool-marketplace",
-  "version": "0.2.2",
-  "description": "Maintain marketplace plugins and GitHub Copilot and Claude Code compatibility.",
+  "version": "0.3.0",
+  "description": "Maintain marketplace plugins and GitHub Copilot, Claude Code, and ChatGPT compatibility.",
   "license": "MIT"
 }
