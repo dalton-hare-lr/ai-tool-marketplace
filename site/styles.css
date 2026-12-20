@@ -88,6 +88,7 @@ input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid 
 .compatibility-status { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .1em; }
 .compatibility-section { max-width: 850px; }
 .compatibility-section h3 { margin-top: 30px; }
+.compatibility-section strong { color: var(--text); }
 .compatibility-card a, .compatibility-section a, .access-note a { color: var(--accent); }
 .compatibility-section pre { overflow-x: auto; padding: 18px; border: 1px solid #384034; background: #1c211b; color: var(--text); font-size: 13px; line-height: 1.7; }
 footer { border-top: 1px solid var(--line); }
@@ -115,9 +116,8 @@ footer { border-top: 1px solid var(--line); }
   .compatibility-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
-  .site-nav { gap: 10px; }
-  .header-link { font-size: 0; }
-  .header-link span { font-size: 20px; }
+  .header-inner { height: auto; min-height: 70px; flex-wrap: wrap; gap: 12px; padding: 14px 0; }
+  .site-nav { width: 100%; justify-content: space-between; gap: 10px; }
   .filters { flex-direction: column; }
   .tool-grid { grid-template-columns: 1fr; }
   .footer-inner { align-items: start; flex-direction: column; justify-content: center; padding: 20px 0; }

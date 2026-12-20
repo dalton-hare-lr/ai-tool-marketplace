@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how marketplaces, plugins, skills, clients, and other AI tooling fit together.">
+  <meta name="color-scheme" content="dark">
+  <title>Glossary | AI Tool Marketplace</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="AI Tool Marketplace home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>AI TOOL <strong>MARKETPLACE</strong></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="./">Catalog</a>
+        <a class="nav-link" href="compatibility.html">Compatibility</a>
+        <a class="header-link" href="https://github.com/dalton-hare-lr/ai-tool-marketplace">View repository <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell compatibility">
+    <p class="eyebrow">THE BUILDING BLOCKS</p>
+    <h1>How it all <em>fits together.</em></h1>
+    <p class="compatibility-intro">A practical guide to the objects and applications you may encounter when working with AI tools. Names and behavior can vary between clients.</p>
+
+    <section class="compatibility-section" aria-labelledby="example-title">
+      <h2 id="example-title">The big picture</h2>
+      <p>A <strong>client</strong> can connect to a <strong>marketplace</strong>, discover a <strong>plugin</strong>, and make its components available to an agent. For example, this marketplace lists the <code>summarize-changes</code> plugin, which contains a skill for summarizing changes. A client decides how to discover and use it.</p>
+      <p>A marketplace is not required for every setup: a client may also support local skills, instructions, or other components directly. An MCP server provides tools or data to a client; it is not the same thing as a skill or a marketplace.</p>
+    </section>
+
+    <section aria-labelledby="distribution-title">
+      <h2 id="distribution-title">Discovering and packaging</h2>
+      <div class="compatibility-grid">
+        <article class="compatibility-card">
+          <h3>Marketplace</h3>
+          <p>A place or registry where clients can discover plugins. It usually provides an index describing available packages and where to find them; the packages themselves may live in repositories. Adding a marketplace does not necessarily install its plugins.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>Catalog and index</h3>
+          <p>A catalog records entries and their metadata. An index organizes entries in a format a client can read. Here, <code>catalog.json</code> is the maintained source used to generate client-specific marketplace indexes.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>Plugin</h3>
+          <p>An installable package that groups related capabilities, such as skills or MCP configuration. A plugin can contain more than one component. What it can include and how it is installed depend on the client.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>Manifest</h3>
+          <p>A metadata file describing a plugin or marketplace in a particular format. It can identify a package and its version or components; a manifest alone is not the implementation.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>Repository</h3>
+          <p>A version-controlled collection of files. This GitHub repository holds the catalog, plugin source, generated indexes, and website; a repository can host a marketplace, but the terms are not interchangeable.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="components-title">
+      <h2 id="components-title">Capabilities and components</h2>
+      <div class="compatibility-grid">
+        <article class="compatibility-card">
+          <h3>Skill</h3>
+          <p>Reusable instructions for a specific task or workflow, often packaged as a folder with a <code>SKILL.md</code> file and optional supporting files. A client decides how and when to load or invoke it.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>Instruction</h3>
+          <p>Guidance that shapes an agent's behavior, such as project conventions or response requirements. Instructions can be scoped to a project, user, or other context, depending on the client; they are not necessarily packaged as a skill.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>Prompt or command</h3>
+          <p>A request or reusable task template given to an AI. Some clients provide named or slash commands for invoking a prompt or workflow. Commands, instructions, and skills can overlap, but are not identical across clients.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>Agent and subagent</h3>
+          <p>An agent is an AI-powered system that can work toward a task, often using tools. A custom agent may define a role and instructions. A subagent is an agent delegated part of a task by another agent, where supported.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>Tool</h3>
+          <p>A capability an agent can invoke, such as reading a file or searching a service. Tool availability and permissions are controlled by the client or environment. In this marketplace, “tool” can also mean a broader reusable package.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>MCP server</h3>
+          <p>A program or service that exposes capabilities such as tools, resources, or prompts using the Model Context Protocol (MCP). A compatible client connects to it; the server may run locally or remotely and may require separate setup or credentials.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>Hook</h3>
+          <p>A client-supported action triggered at a lifecycle event, such as before or after a tool call. Hooks can run code, so review their behavior and permissions before enabling them.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>Workflow or automation</h3>
+          <p>A defined sequence of tasks, sometimes triggered by a schedule or event. A workflow may use agents, tools, or scripts, but support and execution depend on the system running it.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="environment-title">
+      <h2 id="environment-title">Where they run</h2>
+      <div class="compatibility-grid">
+        <article class="compatibility-card">
+          <h3>Client</h3>
+          <p>An application or interface that lets you use an AI assistant and may load plugins or connect to MCP servers. Examples include Copilot CLI and Claude Code. Clients differ in what they support.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>IDE or editor</h3>
+          <p>An application for working with code, such as VS Code or Cursor. It can host AI features or extensions, but an IDE and an AI client are not inherently the same thing.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>IDE extension</h3>
+          <p>An add-on installed into an editor to change or extend the editor itself. It is distinct from an agent plugin, even if both use the word “plugin” or provide AI capabilities.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>Model</h3>
+          <p>The AI system that generates responses or makes predictions. A model is used through a client or service; it is not itself a marketplace or a plugin.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="compatibility-section" aria-labelledby="next-title">
+      <h2 id="next-title">Before installing</h2>
+      <p>Not every client supports every component. Review a package's source, requirements, permissions, and any code or hooks before enabling it. An MCP server may need access to external services; keep credentials out of public repositories.</p>
+      <p>See <a href="compatibility.html">client compatibility</a> for what has actually been tested, or explore the <a href="./#catalog">catalog</a> to see what is available now.</p>
+      <p>Further reading: <a href="https://agentskills.io/specification">Agent Skills specification</a>, <a href="https://modelcontextprotocol.io/">Model Context Protocol</a>, and <a href="https://github.com/agentplugins/agent-plugins-spec">Agent Plugins specification</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <div><span class="footer-mark" aria-hidden="true">✳</span> AI TOOL MARKETPLACE</div>
+      <span>A growing collection for the way you work. · <a href="LICENSE">MIT License</a></span>
+    </div>
+  </footer>
+</body>
+</html>
