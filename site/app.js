@@ -7,9 +7,18 @@ const typeFilter = document.querySelector("#type-filter");
 const repositoryUrl = "https://github.com/dalton-hare-lr/ai-tool-marketplace";
 const typeLabels = {
   skill: "Agent skill",
+  agent: "Agent",
+  instruction: "Instruction",
   prompt: "Prompt",
   mcp: "MCP server",
-  extension: "Extension"
+  extension: "Extension",
+  workflow: "Workflow",
+  hook: "Hook",
+  script: "Script",
+  integration: "Integration",
+  knowledge: "Knowledge",
+  evaluation: "Evaluation",
+  provider: "Provider"
 };
 let tools = [];
 
@@ -41,7 +50,7 @@ function render() {
     icon.textContent = "✳";
     const category = document.createElement("span");
     category.className = "category";
-    category.textContent = typeLabels[tool.type] || tool.type;
+    category.textContent = `${typeLabels[tool.type] || tool.type} · v${tool.version}`;
     top.append(icon, category);
 
     const title = document.createElement("h3");
@@ -62,7 +71,7 @@ function render() {
 }
 
 function isValidTool(tool) {
-  return tool && ["name", "description", "type", "path"].every(
+  return tool && ["name", "description", "type", "path", "version"].every(
     (field) => typeof tool[field] === "string" && tool[field].trim()
   ) && tool.path.split("/").every((part) => part && part !== "." && part !== "..");
 }
@@ -76,6 +85,12 @@ async function loadCatalog() {
       throw new Error("Unsupported or invalid catalog");
     }
     tools = catalog.tools;
+    for (const type of [...new Set(tools.map((tool) => tool.type))].sort()) {
+      const option = document.createElement("option");
+      option.value = type;
+      option.textContent = typeLabels[type] || type;
+      typeFilter.append(option);
+    }
     search.disabled = false;
     typeFilter.disabled = false;
     render();

@@ -9,13 +9,14 @@ information.
 
 ## Browse the catalog
 
-See [`catalog.json`](catalog.json) for the machine-readable index. Each entry
-points to the tool's source in this repository. The catalog is a simple
-repository-specific format, not a standardized marketplace API.
+See [`catalog.json`](catalog.json) for the source of the website catalog and
+generated client marketplace indexes. Each entry points to an installable plugin
+in this repository. The source catalog is repository-specific; client indexes
+and plugin manifests use the respective client formats.
 
 | Tool | Type | Description |
 | --- | --- | --- |
-| [summarize-changes](skills/summarize-changes/SKILL.md) | Agent skill | Summarize changes in a working tree or a specified comparison. |
+| [summarize-changes](plugins/summarize-changes/) | Agent skill | Summarize changes in a working tree or a specified comparison. |
 
 ## Running candidate list
 
@@ -39,7 +40,8 @@ host environment.
 ### Clients and tool formats to investigate
 
 - **Clients:** VS Code/GitHub Copilot, Cursor, Claude Code, OpenAI Codex, and
-  ChatGPT. These were discussed, not run as part of setting up this repository.
+  ChatGPT. See [client compatibility](docs/compatibility.md) for what has
+  actually been tested.
 - **Formats:** Agent skills, prompts and instructions, MCP servers, and IDE
   extensions. The example skill is available above; the others are candidates.
 
@@ -66,7 +68,22 @@ To enable deployment, select **GitHub Actions** under **Settings → Pages →
 Build and deployment → Source**. If the initial workflow ran before Pages was
 configured, run **Publish marketplace** from the repository's Actions tab.
 
-## Use a skill
+## Install a plugin
+
+For GitHub Copilot CLI:
+
+```sh
+copilot plugin marketplace add dalton-hare-lr/ai-tool-marketplace
+copilot plugin install summarize-changes@ai-tool-marketplace
+```
+
+In VS Code, add `dalton-hare-lr/ai-tool-marketplace` in the Agent
+Customizations editor's marketplace settings, then browse for
+`summarize-changes`. Plugin availability depends on the selected agent and
+client configuration. See [client compatibility](docs/compatibility.md) for
+other clients and testing status.
+
+## Copy the skill manually
 
 Clone the repository:
 
@@ -80,7 +97,7 @@ you want to use it. For example, from that project's root, replace
 
 ```sh
 mkdir -p .agents/skills
-cp -R /path/to/ai-tool-marketplace/skills/summarize-changes .agents/skills/
+cp -R /path/to/ai-tool-marketplace/plugins/summarize-changes/skills/summarize-changes .agents/skills/
 ```
 
 Use this example only if the destination does not already exist; copying over an
@@ -111,5 +128,4 @@ See [Adding tools](docs/adding-tools.md) for the catalog format and contribution
 guidelines. Review tool instructions and code before installing or running them.
 Keep credentials out of this repository, including MCP configuration examples.
 
-This starter does not yet provide a package registry, marketplace website,
-automatic updates, MCP hosting, or IDE extensions.
+This starter does not provide automatic updates, MCP hosting, or IDE extensions.

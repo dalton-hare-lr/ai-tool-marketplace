@@ -5,7 +5,7 @@ description: Summarize changes in a Git working tree or a user-specified compari
 
 # Summarize changes
 
-1. Determine the requested scope. If none is specified, inspect Git status and
+1. Determine the requested scope. If not specified, inspect Git status and
    include staged, unstaged, and untracked changes.
 2. Read the relevant diffs, untracked files, and enough surrounding context to
    understand the changes. Do not modify files.

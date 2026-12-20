@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "summarize-changes",
+  "version": "0.1.0",
+  "description": "Summarize changes in a working tree or a specified comparison."
+}

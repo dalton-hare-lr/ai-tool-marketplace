@@ -1,0 +1,20 @@
+{
+  "name": "ai-tool-marketplace",
+  "interface": {
+    "displayName": "AI Tool Marketplace"
+  },
+  "plugins": [
+    {
+      "name": "summarize-changes",
+      "source": {
+        "source": "local",
+        "path": "./plugins/summarize-changes"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

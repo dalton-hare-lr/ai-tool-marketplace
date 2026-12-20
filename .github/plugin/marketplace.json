@@ -1,0 +1,14 @@
+{
+  "name": "ai-tool-marketplace",
+  "owner": {
+    "name": "dalton-hare-lr"
+  },
+  "plugins": [
+    {
+      "name": "summarize-changes",
+      "description": "Summarize changes in a working tree or a specified comparison.",
+      "version": "0.1.0",
+      "source": "./plugins/summarize-changes"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+
+SOURCE_ROOT = Path(__file__).resolve().parent.parent
+
+
+class SyncCatalogTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        (self.root / "scripts").mkdir()
+        shutil.copy(SOURCE_ROOT / "scripts/sync_catalog.py", self.root / "scripts")
+        self.catalog = json.loads((SOURCE_ROOT / "catalog.json").read_text())
+        self.skill = self.root / "plugins/summarize-changes/skills/summarize-changes/SKILL.md"
+        self.skill.parent.mkdir(parents=True)
+        self.skill.write_text("---\nname: summarize-changes\n---\n")
+        self.save_catalog()
+
+    def save_catalog(self):
+        (self.root / "catalog.json").write_text(json.dumps(self.catalog))
+
+    def sync(self, *args):
+        return subprocess.run(
+            [sys.executable, str(self.root / "scripts/sync_catalog.py"), *args],
+            capture_output=True,
+            text=True,
+        )
+
+    def read_json(self, path):
+        return json.loads((self.root / path).read_text())
+
+    def test_generates_consistent_client_indexes_and_manifests(self):
+        result = self.sync()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        tool = self.catalog["tools"][0]
+        for path in (".github/plugin/marketplace.json", ".claude-plugin/marketplace.json"):
+            index = self.read_json(path)
+            self.assertEqual(index["plugins"][0]["source"], "./" + tool["path"])
+            self.assertEqual(index["plugins"][0]["version"], tool["version"])
+        openai = self.read_json(".agents/plugins/marketplace.json")
+        self.assertEqual(openai["plugins"][0]["source"]["path"], "./" + tool["path"])
+        for suffix in ("plugin.json", ".claude-plugin/plugin.json"):
+            manifest = self.read_json(f"{tool['path']}/{suffix}")
+            self.assertEqual(manifest["name"], tool["id"])
+            self.assertEqual(manifest["description"], tool["description"])
+            self.assertEqual(manifest["version"], tool["version"])
+        self.assertEqual(self.sync("--check").returncode, 0)
+
+    def test_check_reports_drift(self):
+        self.assertEqual(self.sync().returncode, 0)
+        (self.root / ".github/plugin/marketplace.json").write_text("{}\n")
+        result = self.sync("--check")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(".github/plugin/marketplace.json", result.stderr)
+
+    def test_client_extensions_are_kept_in_the_portable_manifest(self):
+        extensions = {"com.github.copilot": {"automations": {"paths": ["./automations/"]}}}
+        self.catalog["tools"][0]["extensions"] = extensions
+        self.save_catalog()
+        result = self.sync()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        manifest = self.read_json("plugins/summarize-changes/plugin.json")
+        self.assertEqual(manifest["extensions"], extensions)
+
+    def test_rejects_invalid_catalog_before_writing(self):
+        self.catalog["tools"].append(dict(self.catalog["tools"][0]))
+        self.save_catalog()
+        result = self.sync()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unique", result.stderr)
+        self.assertFalse((self.root / ".github/plugin/marketplace.json").exists())
+
+    def test_rejects_missing_skill_and_unsafe_path(self):
+        self.skill.unlink()
+        result = self.sync()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("must include a skill", result.stderr)
+        self.catalog["tools"][0]["path"] = "../outside"
+        self.save_catalog()
+        result = self.sync()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("must be an existing", result.stderr)
+
+    def test_rejects_generated_manifest_symlink_outside_repository(self):
+        outside = self.root.parent / (self.root.name + "-outside")
+        outside.mkdir()
+        self.addCleanup(outside.rmdir)
+        (self.root / ".github").symlink_to(outside, target_is_directory=True)
+        result = self.sync()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Generated path escapes repository", result.stderr)
+        self.assertFalse((self.root / "plugins/summarize-changes/plugin.json").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
