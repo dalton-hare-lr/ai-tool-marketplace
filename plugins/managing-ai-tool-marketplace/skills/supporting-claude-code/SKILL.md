@@ -12,11 +12,12 @@ files and Claude Code documentation before making changes.
 ## Verified scope
 
 Claude Code 2.1.353 validated the marketplace and the management plugin,
-registered a local marketplace, installed the management plugin, and listed
-both management skills. Marketplace validation reported missing marketplace
-description and plugin author information. Public plugin-directory submission
-checks also flagged the missing license; they are separate from installation
-through this marketplace. Consult `docs/compatibility.md` for current results.
+registered local and GitHub marketplaces, installed the management plugin, and
+listed both management skills. Marketplace validation reported missing
+marketplace description and plugin author information. Public plugin-directory
+submission checks also flagged the missing license and icon; they are separate
+from installation through this marketplace. Consult `docs/compatibility.md` for
+current results.
 
 ## Marketplace layout
 
