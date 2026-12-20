@@ -31,44 +31,56 @@
 
     <section aria-labelledby="clients-title">
       <h2 id="clients-title">Client compatibility</h2>
-      <div class="compatibility-grid">
-        <article class="compatibility-card">
-          <p class="compatibility-status">TESTED</p>
-          <h3>GitHub Copilot CLI</h3>
-          <p>Marketplace registration, browsing, and installation of both plugins were tested from local and GitHub repositories with CLI 1.0.128. The updated management plugin 0.3.0 was installed locally and reported three skills.</p>
-          <p><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">Copilot CLI marketplace and plugin setup ↗</a></p>
-        </article>
-        <article class="compatibility-card">
-          <p class="compatibility-status">TESTED</p>
-          <h3>Claude Code</h3>
-          <p>Local and GitHub registration, installation of the marketplace management plugin, and discovery of its two skills at the time were tested with Claude Code 2.1.353. Its newer ChatGPT skill has not been tested. Directory-profile validation still reports metadata and icon warnings.</p>
-          <p><a href="https://code.claude.com/docs/en/plugins/install">Claude Code marketplace and plugin setup ↗</a></p>
-        </article>
-        <article class="compatibility-card">
-          <p class="compatibility-status">PREPARED · NOT YET TESTED</p>
-          <h3>VS Code / GitHub Copilot</h3>
-          <p>Portable plugin and marketplace formats are prepared, but installation has not yet been tested in VS Code. Availability depends on client version and configuration.</p>
-          <p><a href="https://code.visualstudio.com/docs/agent-customization/agent-plugins">VS Code agent plugin setup ↗</a></p>
-        </article>
-        <article class="compatibility-card">
-          <p class="compatibility-status">PREPARED · NOT YET TESTED</p>
-          <h3>Cursor</h3>
-          <p>The portable Agent Plugins format is prepared; installation and marketplace import have not yet been tested. Marketplace options may depend on plan and configuration.</p>
-          <p><a href="https://cursor.com/docs/plugins">Cursor marketplace and plugin setup ↗</a></p>
-        </article>
-        <article class="compatibility-card">
-          <p class="compatibility-status">PREPARED · NOT YET TESTED</p>
-          <h3>ChatGPT</h3>
-          <p>The repository has an index and portable plugins prepared for the documented desktop marketplace format. Discovery, installation, skill use, and updates have not yet been tested in ChatGPT. Web uploads and public directory submission are separate.</p>
-          <p><a href="https://learn.chatgpt.com/docs/skills-and-plugins">ChatGPT skills and plugins ↗</a><br>
-          <a href="https://developers.openai.com/plugins/build/plugins">OpenAI marketplace packaging ↗</a></p>
-        </article>
-        <article class="compatibility-card">
-          <p class="compatibility-status">PREPARED · NOT YET TESTED</p>
-          <h3>OpenAI Codex</h3>
-          <p>A repository-scoped marketplace index is prepared; discovery and installation have not yet been tested.</p>
-          <p><a href="https://developers.openai.com/learn/developers-codex-plugin">Codex plugin installation example ↗</a></p>
-        </article>
+      <div class="client-columns">
+        <section class="client-column" aria-labelledby="cli-title">
+          <h3 id="cli-title">CLI</h3>
+          <p class="client-column-intro">Command-line clients, including interactive terminal sessions.</p>
+          <div class="client-cards">
+            <article class="compatibility-card">
+              <p class="compatibility-status">TESTED</p>
+              <h4>GitHub Copilot CLI</h4>
+              <p>Marketplace registration, browsing, and installation of both plugins were tested from local and GitHub repositories with CLI 1.0.128. The updated management plugin 0.3.0 was installed locally and reported three skills.</p>
+              <p><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">Copilot CLI marketplace and plugin setup ↗</a></p>
+            </article>
+            <article class="compatibility-card">
+              <p class="compatibility-status">TESTED</p>
+              <h4>Claude Code CLI</h4>
+              <p>Local and GitHub registration, installation of the marketplace management plugin, and discovery of its two skills at the time were tested with Claude Code 2.1.353. Its newer ChatGPT skill has not been tested. Directory-profile validation still reports metadata and icon warnings.</p>
+              <p><a href="https://code.claude.com/docs/en/plugins/install">Claude Code marketplace and plugin setup ↗</a></p>
+            </article>
+            <article class="compatibility-card">
+              <p class="compatibility-status">PREPARED · NOT YET TESTED</p>
+              <h4>OpenAI Codex CLI</h4>
+              <p>A repository-scoped marketplace index is prepared; discovery and installation have not yet been tested in Codex CLI.</p>
+              <p><a href="https://developers.openai.com/learn/developers-codex-plugin">Codex plugin installation example ↗</a></p>
+            </article>
+          </div>
+        </section>
+        <section class="client-column" aria-labelledby="gui-title">
+          <h3 id="gui-title">GUI</h3>
+          <p class="client-column-intro">Graphical clients, including editor integrations and desktop or web apps.</p>
+          <div class="client-cards">
+            <article class="compatibility-card">
+              <p class="compatibility-status">PREPARED · NOT YET TESTED</p>
+              <h4>VS Code / GitHub Copilot</h4>
+              <p>Portable plugin and marketplace formats are prepared, but installation has not yet been tested in VS Code. Availability depends on client version and configuration.</p>
+              <p><a href="https://code.visualstudio.com/docs/agent-customization/agent-plugins">VS Code agent plugin setup ↗</a></p>
+            </article>
+            <article class="compatibility-card">
+              <p class="compatibility-status">PREPARED · NOT YET TESTED</p>
+              <h4>Cursor</h4>
+              <p>The portable Agent Plugins format is prepared; installation and marketplace import have not yet been tested. Marketplace options may depend on plan and configuration.</p>
+              <p><a href="https://cursor.com/docs/plugins">Cursor marketplace and plugin setup ↗</a></p>
+            </article>
+            <article class="compatibility-card">
+              <p class="compatibility-status">PREPARED · NOT YET TESTED</p>
+              <h4>ChatGPT desktop / web</h4>
+              <p>The repository has an index and portable plugins prepared for the documented desktop marketplace format. Discovery, installation, skill use, and updates have not yet been tested in ChatGPT. Web uploads and public directory submission are separate.</p>
+              <p><a href="https://learn.chatgpt.com/docs/skills-and-plugins">ChatGPT skills and plugins ↗</a><br>
+              <a href="https://developers.openai.com/plugins/build/plugins">OpenAI marketplace packaging ↗</a></p>
+            </article>
+          </div>
+        </section>
       </div>
     </section>
 
