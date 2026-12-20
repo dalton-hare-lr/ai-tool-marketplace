@@ -23,7 +23,7 @@
       "id": "managing-ai-tool-marketplace",
       "name": "Managing AI Tool Marketplace",
       "type": "skill",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "Productivity",
       "description": "Maintain marketplace plugins and GitHub Copilot compatibility.",
       "requirements": ["Python 3.9+", "Git", "GitHub Copilot CLI for CLI installation checks"],

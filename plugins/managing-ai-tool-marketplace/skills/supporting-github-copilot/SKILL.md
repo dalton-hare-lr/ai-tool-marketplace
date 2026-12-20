@@ -17,9 +17,9 @@ files and client documentation before making changes.
   Copilot-specific components belong in the documented `com.github.copilot`
   namespace. Do not assume every client supports every component.
 - Copilot CLI 1.0.128 has registered and browsed this marketplace and installed
-  the `summarize-changes` plugin from local and GitHub sources and
-  `managing-ai-tool-marketplace` from a local source. This is evidence for those
-  plugins and that CLI version, not for other plugins or clients.
+  `summarize-changes` and `managing-ai-tool-marketplace` from local and GitHub
+  sources. This is evidence for those plugins and that CLI version, not for
+  other plugins or clients.
 - VS Code / GitHub Copilot has documented plugin and marketplace support, but
   installation from this repository has not been verified there. Consult
   `docs/compatibility.md` and record new results with the client version and

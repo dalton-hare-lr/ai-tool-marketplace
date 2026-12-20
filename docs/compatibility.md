@@ -6,7 +6,7 @@ run every plugin.
 
 | Client | Current status |
 | --- | --- |
-| GitHub Copilot CLI | Marketplace registration, browsing, and `summarize-changes` installation tested from local and GitHub repositories; `managing-ai-tool-marketplace` installation tested locally. CLI version 1.0.128. |
+| GitHub Copilot CLI | Marketplace registration, browsing, and installation of both plugins tested from local and GitHub repositories using CLI 1.0.128. |
 | VS Code / GitHub Copilot | Portable plugin and marketplace formats prepared; installation not yet tested in VS Code. |
 | Claude Code | Marketplace and compatibility manifests prepared; installation not yet tested. |
 | Cursor | Portable Agent Plugins format prepared; installation and marketplace import not yet tested. Cursor marketplace options may depend on plan and configuration. |

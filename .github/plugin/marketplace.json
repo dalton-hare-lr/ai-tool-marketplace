@@ -13,7 +13,7 @@
     {
       "name": "managing-ai-tool-marketplace",
       "description": "Maintain marketplace plugins and GitHub Copilot compatibility.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./plugins/managing-ai-tool-marketplace"
     }
   ]
