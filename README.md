@@ -40,6 +40,31 @@ host environment.
 - **Formats:** Agent skills, prompts and instructions, MCP servers, and IDE
   extensions. The example skill is available above; the others are candidates.
 
+## Marketplace website
+
+The static website lives in `site/` and reads the root `catalog.json`. To preview
+it locally from the repository root, stage the public files in a temporary
+directory and serve them:
+
+```sh
+site_dir="$(mktemp -d)"
+cp -R site/. "$site_dir/"
+cp catalog.json "$site_dir/catalog.json"
+python3 -m http.server 8000 --directory "$site_dir"
+```
+
+Open `http://localhost:8000/`. Stop the server with Ctrl+C and remove the
+temporary directory when finished.
+
+The GitHub Pages workflow publishes only `site/` and `catalog.json`; both are
+public on the published site even while this repository is private. Never put
+secrets or private information in either. Links to the repository require the
+viewer to have GitHub access. Publishing from a private repository requires an
+eligible GitHub plan and Pages configured to use GitHub Actions.
+To enable deployment, select **GitHub Actions** under **Settings → Pages →
+Build and deployment → Source**. If the initial workflow ran before Pages was
+configured, run **Publish marketplace** from the repository's Actions tab.
+
 ## Use a skill
 
 Clone this private repository using an account with access:

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A curated catalog of tools for working with AI.">
+  <meta name="color-scheme" content="dark">
+  <title>AI Tool Marketplace</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="AI Tool Marketplace home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>AI TOOL <strong>MARKETPLACE</strong></span>
+      </a>
+      <a class="header-link" href="https://github.com/dalton-hare-lr/ai-tool-marketplace">View repository <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="status-dot"></span> A CURATED COLLECTION FOR AI WORKFLOWS</p>
+        <h1 id="hero-title">A better toolkit <br>for <em>building with AI.</em></h1>
+        <p class="hero-copy">One place for the skills, prompts, and integrations that make your AI tools more useful. Discover what is available and bring it into your workflow.</p>
+        <a class="primary-link" href="#catalog">Explore the catalog <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="art-center"><span>✳</span></div>
+        <div class="art-label label-one"><span class="label-icon">⌘</span> AGENT SKILLS</div>
+        <div class="art-label label-two"><span class="label-icon">↗</span> INTEGRATIONS</div>
+        <div class="art-label label-three"><span class="label-icon">✦</span> PROMPTS</div>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog-section" aria-labelledby="catalog-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE COLLECTION <span class="eyebrow-line"></span> 01</p>
+            <h2 id="catalog-title">Find your next tool.</h2>
+            <p>Small building blocks. More capable workflows.</p>
+          </div>
+          <p class="collection-note"><span class="status-dot"></span> CURATED &amp; GROWING</p>
+        </div>
+
+        <div class="filters">
+          <div class="search-wrap">
+            <label class="sr-only" for="search">Search the catalog</label>
+            <span aria-hidden="true" class="search-icon">⌕</span>
+            <input id="search" type="search" placeholder="Search tools..." autocomplete="off" disabled>
+          </div>
+          <div class="select-wrap">
+            <label class="sr-only" for="type-filter">Filter by type</label>
+            <select id="type-filter" disabled>
+              <option value="">All types</option>
+              <option value="skill">Skills</option>
+              <option value="prompt">Prompts</option>
+              <option value="mcp">MCP servers</option>
+              <option value="extension">Extensions</option>
+            </select>
+          </div>
+        </div>
+        <p id="results-status" class="results-status" role="status" aria-live="polite">Loading catalog…</p>
+        <div id="tool-list" class="tool-grid"></div>
+        <noscript><p class="notice">Enable JavaScript to browse the catalog, or view the <a href="catalog.json">catalog data</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section class="about shell" aria-labelledby="about-title">
+      <div>
+        <p class="eyebrow">MADE TO WORK TOGETHER</p>
+        <h2 id="about-title">Your tools.<br><em>Your workflow.</em></h2>
+      </div>
+      <div class="about-copy">
+        <p>This collection is designed to grow with the way you work, across agents, editors, and new tools as they emerge.</p>
+        <p class="access-note"><strong>A note on access</strong><br>The catalog is public. Tool source files are in a private repository and may require GitHub access. Each client has its own installation requirements.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <div><span class="footer-mark" aria-hidden="true">✳</span> AI TOOL MARKETPLACE</div>
+      <span>A growing collection for the way you work.</span>
+    </div>
+  </footer>
+</body>
+</html>
