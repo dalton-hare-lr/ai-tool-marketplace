@@ -14,6 +14,32 @@ repository-specific format, not a standardized marketplace API.
 | --- | --- | --- |
 | [summarize-changes](skills/summarize-changes/SKILL.md) | Agent skill | Summarize changes in a working tree or a specified comparison. |
 
+## Running candidate list
+
+This is a discovery list, not a list of tools already available for installation.
+Add candidates as they come up; move a tool into the catalog only when its
+source, requirements, and usage are documented.
+
+### Capabilities used in creating this repository
+
+| Capability | Tools used | Candidate to explore |
+| --- | --- | --- |
+| GitHub operations | Repository creation, reference display, `gh`, `git` | Repository management and publishing |
+| Local development | Bash, `apply_patch`, Python | File editing, commands, and validation |
+| Research | Web search; web fetch attempts failed | Search and page retrieval |
+| Agent interaction | User questions, tool discovery, parallel tool calls | Interactive workflows and orchestration |
+
+These are capabilities observed in this conversation, not necessarily
+standalone tools that can be downloaded or redistributed. Some depend on the
+host environment.
+
+### Clients and tool formats to investigate
+
+- **Clients:** VS Code/GitHub Copilot, Cursor, Claude Code, OpenAI Codex, and
+  ChatGPT. These were discussed, not run as part of setting up this repository.
+- **Formats:** Agent skills, prompts and instructions, MCP servers, and IDE
+  extensions. The example skill is available above; the others are candidates.
+
 ## Use a skill
 
 Clone this private repository using an account with access:
