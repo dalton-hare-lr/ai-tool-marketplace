@@ -83,14 +83,19 @@ def generated_files(root, catalog):
                 raise ValueError(f"{context}.extensions must map client namespaces to objects")
             portable["extensions"] = extensions
         claude = {"name": plugin_id, "version": version, "description": description}
+        if "license" in portable:
+            claude["license"] = portable["license"]
         outputs[f"{path}/plugin.json"] = portable
         outputs[f"{path}/.claude-plugin/plugin.json"] = claude
-        entries.append({
+        entry = {
             "name": plugin_id,
             "description": description,
             "version": version,
             "source": f"./{path}",
-        })
+        }
+        if "license" in portable:
+            entry["license"] = portable["license"]
+        entries.append(entry)
         openai_entries.append({
             "name": plugin_id,
             "source": {"source": "local", "path": f"./{path}"},

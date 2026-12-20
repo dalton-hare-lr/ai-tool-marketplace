@@ -7,14 +7,16 @@
     {
       "name": "summarize-changes",
       "description": "Summarize changes in a working tree or a specified comparison.",
-      "version": "0.1.0",
-      "source": "./plugins/summarize-changes"
+      "version": "0.1.1",
+      "source": "./plugins/summarize-changes",
+      "license": "MIT"
     },
     {
       "name": "managing-ai-tool-marketplace",
       "description": "Maintain marketplace plugins and GitHub Copilot and Claude Code compatibility.",
-      "version": "0.2.1",
-      "source": "./plugins/managing-ai-tool-marketplace"
+      "version": "0.2.2",
+      "source": "./plugins/managing-ai-tool-marketplace",
+      "license": "MIT"
     }
   ]
 }

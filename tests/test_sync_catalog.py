@@ -47,6 +47,7 @@ class SyncCatalogTests(unittest.TestCase):
             index = self.read_json(path)
             self.assertEqual(index["plugins"][0]["source"], "./" + tool["path"])
             self.assertEqual(index["plugins"][0]["version"], tool["version"])
+            self.assertEqual(index["plugins"][0]["license"], tool["license"])
         openai = self.read_json(".agents/plugins/marketplace.json")
         self.assertEqual(openai["plugins"][0]["source"]["path"], "./" + tool["path"])
         for suffix in ("plugin.json", ".claude-plugin/plugin.json"):
@@ -54,7 +55,25 @@ class SyncCatalogTests(unittest.TestCase):
             self.assertEqual(manifest["name"], tool["id"])
             self.assertEqual(manifest["description"], tool["description"])
             self.assertEqual(manifest["version"], tool["version"])
+            self.assertEqual(manifest["license"], tool["license"])
         self.assertEqual(self.sync("--check").returncode, 0)
+
+    def test_does_not_invent_license_for_other_plugins(self):
+        del self.catalog["tools"][0]["license"]
+        self.save_catalog()
+        result = self.sync()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for path in (".github/plugin/marketplace.json", ".claude-plugin/marketplace.json"):
+            self.assertNotIn("license", self.read_json(path)["plugins"][0])
+        for suffix in ("plugin.json", ".claude-plugin/plugin.json"):
+            self.assertNotIn("license", self.read_json(f"plugins/summarize-changes/{suffix}"))
+
+    def test_licensed_plugins_include_license_text(self):
+        catalog = json.loads((SOURCE_ROOT / "catalog.json").read_text())
+        for tool in catalog["tools"]:
+            if "license" in tool:
+                with self.subTest(plugin=tool["id"]):
+                    self.assertTrue((SOURCE_ROOT / tool["path"] / "LICENSE").read_text().strip())
 
     def test_check_reports_drift(self):
         self.assertEqual(self.sync().returncode, 0)

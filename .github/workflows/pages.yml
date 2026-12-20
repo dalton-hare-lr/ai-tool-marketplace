@@ -8,6 +8,7 @@ on:
       - "plugins/**"
       - "scripts/sync_catalog.py"
       - "catalog.json"
+      - "LICENSE"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -35,6 +36,7 @@ jobs:
           mkdir _site
           cp -R site/. _site/
           cp catalog.json _site/catalog.json
+          cp LICENSE _site/LICENSE
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -86,11 +86,12 @@ configuration; review scripts, hooks, and MCP commands before running them.
 Catalog metadata does not grant permissions. Do not change repository visibility
 or publish a site without the user's approval.
 
-The Pages workflow publishes only `site/` and `catalog.json`, although all
-repository files are publicly accessible on GitHub. Verify workflow and deployment
-results after publishing. Some earlier runs returned `action_required` without
-starting jobs and succeeded after a manual rerun; the cause was not established.
-Report a failed or unverified deployment rather than claiming success.
+The Pages workflow publishes only `site/`, `catalog.json`, and `LICENSE`,
+although all repository files are publicly accessible on GitHub. Verify workflow
+and deployment results after publishing. Some earlier runs returned
+`action_required` without starting jobs and succeeded after a manual rerun; the
+cause was not established. Report a failed or unverified deployment rather than
+claiming success.
 
 ## References
 

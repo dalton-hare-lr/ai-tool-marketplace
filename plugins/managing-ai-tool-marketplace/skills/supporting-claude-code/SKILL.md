@@ -14,10 +14,10 @@ files and Claude Code documentation before making changes.
 Claude Code 2.1.353 validated the marketplace and the management plugin,
 registered local and GitHub marketplaces, installed the management plugin, and
 listed both management skills. Marketplace validation reported missing
-marketplace description and plugin author information. Public plugin-directory
-submission checks also flagged the missing license and icon; they are separate
-from installation through this marketplace. Consult `docs/compatibility.md` for
-current results.
+marketplace description and plugin author information. Directory-profile
+validation passes with the MIT licenses but warns about missing icons. Directory
+submission is separate from marketplace installation and may include additional
+safety and policy review. Consult `docs/compatibility.md` for current results.
 
 ## Marketplace layout
 
@@ -97,8 +97,8 @@ installed plugins, or credentials without permission.
 This repository is public. Do not commit credentials, private data, or sensitive
 configuration. Review skills, hooks, scripts, and MCP commands before installing
 or running them. Do not change repository visibility or publish a site without
-the user's approval. The Pages workflow publishes `site/` and `catalog.json`, but
-all repository files are publicly accessible.
+the user's approval. The Pages workflow publishes `site/`, `catalog.json`, and
+`LICENSE`, but all repository files are publicly accessible.
 
 ## References
 

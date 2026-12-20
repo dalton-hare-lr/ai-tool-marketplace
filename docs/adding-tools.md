@@ -59,5 +59,6 @@ obsolete files deliberately.
 Test discovery, installation, and updates in each claimed client before marking
 it supported; document the client version and limitations. Increment plugin
 versions when publishing updates. Review code and hooks, and never commit
-credentials or secrets. This repository currently has no license; do not assume
-public visibility alone grants reuse rights.
+credentials or secrets. This repository is MIT-licensed; include the applicable
+license text in each separately distributed plugin, and verify any third-party
+material's licensing before adding it.

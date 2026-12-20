@@ -1,5 +1,6 @@
 {
   "name": "managing-ai-tool-marketplace",
-  "version": "0.2.1",
-  "description": "Maintain marketplace plugins and GitHub Copilot and Claude Code compatibility."
+  "version": "0.2.2",
+  "description": "Maintain marketplace plugins and GitHub Copilot and Claude Code compatibility.",
+  "license": "MIT"
 }

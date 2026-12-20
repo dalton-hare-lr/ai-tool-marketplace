@@ -8,7 +8,7 @@ run every plugin.
 | --- | --- |
 | GitHub Copilot CLI | Marketplace registration, browsing, and installation of both plugins tested from local and GitHub repositories using CLI 1.0.128. |
 | VS Code / GitHub Copilot | Portable plugin and marketplace formats prepared; installation not yet tested in VS Code. |
-| Claude Code | Marketplace and management plugin validated; local and GitHub registration, installation, and discovery of both management skills tested with Claude Code 2.1.353. Validation reported missing marketplace description and plugin authors. Public plugin-directory submission checks also flag the missing license and icon. |
+| Claude Code | Marketplace and management plugin validated; local and GitHub registration, installation, and discovery of both management skills tested with Claude Code 2.1.353. Directory-profile validation passes with MIT licenses; warnings remain for the marketplace description, plugin authors, and icons. |
 | Cursor | Portable Agent Plugins format prepared; installation and marketplace import not yet tested. Cursor marketplace options may depend on plan and configuration. |
 | OpenAI Codex and ChatGPT | Repository-scoped marketplace index prepared from the documented format; discovery and installation not yet tested. Public directory submission is separate. |
 

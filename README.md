@@ -7,6 +7,8 @@ integrations as their installation and compatibility details are documented.
 This repository and its contents are public. Do not commit secrets or private
 information.
 
+The repository is licensed under the [MIT License](LICENSE).
+
 ## Browse the catalog
 
 See [`catalog.json`](catalog.json) for the source of the website catalog and
@@ -56,15 +58,16 @@ directory and serve them:
 site_dir="$(mktemp -d)"
 cp -R site/. "$site_dir/"
 cp catalog.json "$site_dir/catalog.json"
+cp LICENSE "$site_dir/LICENSE"
 python3 -m http.server 8000 --directory "$site_dir"
 ```
 
 Open `http://localhost:8000/`. Stop the server with Ctrl+C and remove the
 temporary directory when finished.
 
-The GitHub Pages workflow publishes only `site/` and `catalog.json`. The entire
-repository is also publicly accessible on GitHub. Pages must be configured to
-use GitHub Actions.
+The GitHub Pages workflow publishes only `site/`, `catalog.json`, and `LICENSE`.
+The entire repository is also publicly accessible on GitHub. Pages must be
+configured to use GitHub Actions.
 To enable deployment, select **GitHub Actions** under **Settings → Pages →
 Build and deployment → Source**. If the initial workflow ran before Pages was
 configured, run **Publish marketplace** from the repository's Actions tab.
@@ -108,6 +111,7 @@ you want to use it. For example, from that project's root, replace
 ```sh
 mkdir -p .agents/skills
 cp -R /path/to/ai-tool-marketplace/plugins/summarize-changes/skills/summarize-changes .agents/skills/
+cp /path/to/ai-tool-marketplace/plugins/summarize-changes/LICENSE .agents/skills/summarize-changes/LICENSE
 ```
 
 Use this example only if the destination does not already exist; copying over an
