@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "id": "summarize-changes",
+      "name": "Summarize Changes",
+      "type": "skill",
+      "description": "Summarize changes in a working tree or a specified comparison.",
+      "path": "skills/summarize-changes"
+    }
+  ]
+}
