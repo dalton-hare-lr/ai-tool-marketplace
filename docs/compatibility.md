@@ -14,11 +14,25 @@ When updating these statuses, also update the marketplace site's
 | CLI | OpenAI Codex CLI | Repository-scoped marketplace index prepared from the documented format; discovery and installation have not yet been tested in Codex CLI. |
 | CLI | Cursor CLI | Portable plugins and a Cursor marketplace index are prepared; local loading and skill discovery have not been tested in Cursor CLI. |
 | GUI | VS Code / GitHub Copilot | Portable plugin and marketplace formats prepared; installation not yet tested in VS Code. |
+| GUI | Claude desktop / web | Planned: marketplace registration, plugin installation, skill discovery and updates have not been tested in Claude Code desktop, Cowork, or web chat. Component support and access differ by surface. |
 | GUI | Cursor editor | Portable plugins and a Cursor marketplace index are prepared; local loading and team marketplace import have not been tested. Marketplace options may depend on plan and configuration. |
 | GUI | ChatGPT desktop / web | Repository-scoped marketplace index and portable plugin manifests prepared for the documented desktop format. Discovery, installation, skill use, and updates have not been tested in ChatGPT; web uploads are also untested. Public directory submission is separate. |
 
 A CLI can also be interactive. Status applies to the specific interface and
 version tested, not automatically to other surfaces of the same product.
+
+## Compatibility roadmap: Claude GUI
+
+- Check account, plan, workspace policy, and current plugin requirements for
+  Claude Code desktop, Claude Cowork, and web chat separately.
+- For each available surface, test adding this marketplace, installing a
+  plugin, discovering and using its skills, and updating it. Record the client
+  version or surface, plugin version, account conditions, and results.
+- Document component limitations and update the status above and on the
+  website only for the surfaces actually verified. A Claude Code CLI test does
+  not establish GUI compatibility.
+
+## Installation
 
 Use `copilot plugin marketplace add dalton-hare-lr/ai-tool-marketplace` and
 `copilot plugin install summarize-changes@ai-tool-marketplace` to register and
@@ -56,6 +70,8 @@ can require client-specific packaging.
 Installation references: [VS Code agent plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins),
 [Copilot CLI marketplaces and plugins](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing),
 [Claude Code plugins](https://code.claude.com/docs/en/plugins/install),
+[Claude plugins on desktop and web](https://support.claude.com/en/articles/13837440-use-plugins-in-claude),
+[Claude Code desktop](https://code.claude.com/docs/en/desktop),
 [Cursor plugins](https://cursor.com/docs/plugins),
 [Codex plugin installation example](https://developers.openai.com/learn/developers-codex-plugin),
 [ChatGPT skills and plugins](https://learn.chatgpt.com/docs/skills-and-plugins),

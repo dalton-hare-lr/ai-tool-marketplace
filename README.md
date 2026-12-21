@@ -45,6 +45,8 @@ host environment.
 - **Clients:** VS Code/GitHub Copilot, Cursor, Claude Code, OpenAI Codex, and
   ChatGPT. See [client compatibility](docs/compatibility.md) for what has
   actually been tested.
+- **Roadmap:** Verify marketplace and plugin support in Claude's desktop and web
+  interfaces; see the [Claude GUI compatibility roadmap](docs/compatibility.md#compatibility-roadmap-claude-gui).
 - **Formats:** Agent skills, prompts and instructions, MCP servers, and IDE
   extensions. The example skill is available above; the others are candidates.
 
