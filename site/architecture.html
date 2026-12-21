@@ -39,6 +39,7 @@
     <section class="compatibility-section" aria-labelledby="tree-title">
       <h2 id="tree-title">Repository architecture example</h2>
       <p>This combines the repository structure with a hypothetical plugin to show how it could grow. <code>example-plugin/</code> is illustrative, not an installed plugin. The current repository map is available below.</p>
+      <p><span class="architecture-client-specific">[client: name]</span> marks a client-specific path in gold. These paths apply only to the named client or feature, not to every plugin.</p>
       <pre tabindex="0" aria-label="Illustrative repository architecture"><code>ai-tool-marketplace/
 ├── catalog.json                         # Maintained catalog
 ├── plugins/
@@ -46,7 +47,7 @@
 │   ├── managing-ai-tool-marketplace/    # Existing plugin
 │   └── example-plugin/                  # Hypothetical plugin
 │       ├── plugin.json                  # Portable manifest
-│       ├── .claude-plugin/plugin.json   # Claude manifest
+│       ├── <span class="architecture-client-specific">.claude-plugin/plugin.json   # [client: Claude Code] Manifest</span>
 │       ├── LICENSE                      # Applicable license
 │       ├── skills/
 │       │   └── example-skill/
@@ -54,22 +55,22 @@
 │       │       ├── scripts/             # Optional skill helpers
 │       │       └── references/          # Optional skill reference material
 │       ├── mcp.json                     # Optional MCP configuration
-│       ├── agents/                      # Claude Code: agent Markdown
-│       │   └── reviewer.md
-│       ├── commands/                    # Claude Code: command Markdown
-│       │   └── review.md
-│       ├── hooks/
-│       │   └── hooks.json               # Claude Code: hook configuration
-│       └── com.github.copilot/          # VS Code Copilot namespace
-│           ├── agents/                  # Copilot-specific agents
-│           ├── commands/                # Copilot-specific commands
-│           ├── rules/                   # Copilot-specific rules
-│           └── hooks/
-│               └── hooks.json           # Copilot hook configuration
-├── .github/plugin/marketplace.json      # Generated Copilot index
-├── .claude-plugin/marketplace.json      # Generated Claude index
-├── .cursor-plugin/marketplace.json      # Generated Cursor index
-├── .agents/plugins/marketplace.json     # Generated OpenAI index
+│       ├── <span class="architecture-client-specific">agents/                      # [client: Claude Code] Agents</span>
+│       │   └── <span class="architecture-client-specific">reviewer.md              # [client: Claude Code] Agent example</span>
+│       ├── <span class="architecture-client-specific">commands/                    # [client: Claude Code] Commands</span>
+│       │   └── <span class="architecture-client-specific">review.md                # [client: Claude Code] Command example</span>
+│       ├── <span class="architecture-client-specific">hooks/                       # [client: Claude Code] Hooks</span>
+│       │   └── <span class="architecture-client-specific">hooks.json               # [client: Claude Code] Hook configuration</span>
+│       └── <span class="architecture-client-specific">com.github.copilot/          # [client: VS Code Copilot] Namespace</span>
+│           ├── <span class="architecture-client-specific">agents/                  # [client: VS Code Copilot] Agents</span>
+│           ├── <span class="architecture-client-specific">commands/                # [client: VS Code Copilot] Commands</span>
+│           ├── <span class="architecture-client-specific">rules/                   # [client: VS Code Copilot] Rules</span>
+│           └── <span class="architecture-client-specific">hooks/                   # [client: VS Code Copilot] Hooks</span>
+│               └── <span class="architecture-client-specific">hooks.json           # [client: VS Code Copilot] Hook configuration</span>
+├── <span class="architecture-client-specific">.github/plugin/marketplace.json      # [client: Copilot] Generated index</span>
+├── <span class="architecture-client-specific">.claude-plugin/marketplace.json      # [client: Claude] Generated index</span>
+├── <span class="architecture-client-specific">.cursor-plugin/marketplace.json      # [client: Cursor] Generated index</span>
+├── <span class="architecture-client-specific">.agents/plugins/marketplace.json     # [client: OpenAI] Generated index</span>
 ├── scripts/sync_catalog.py              # Generator
 ├── docs/                                # Contributor and compatibility guides
 ├── site/                                # Marketplace website
