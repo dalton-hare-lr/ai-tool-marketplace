@@ -67,6 +67,24 @@
 └── tests/                               # Generator tests</code></pre>
     </section>
 
+    <section class="compatibility-section" aria-labelledby="example-title">
+      <h2 id="example-title">Example: a plugin with more components</h2>
+      <p>This is a hypothetical example, not the current repository. Only the skill and MCP paths shown are portable conventions; the other component locations depend on the client.</p>
+      <pre tabindex="0" aria-label="Illustrative plugin components"><code>plugins/example-plugin/
+├── plugin.json                  # Plugin manifest
+├── skills/
+│   └── example-skill/
+│       ├── SKILL.md             # Skill instructions
+│       └── supporting files     # Optional scripts, templates, references
+├── mcp.json                     # Optional MCP server configuration
+└── client-specific components   # Illustrative grouping, not a literal path
+    ├── agents or subagents
+    ├── instructions or rules
+    ├── prompts or commands
+    └── hooks</code></pre>
+      <p>These are possible component types, not requirements for every plugin. Project-level instructions may live outside a plugin, and an MCP server can run separately from its configuration. Check each client's documentation for supported components, paths, and manifest settings before adding them.</p>
+    </section>
+
     <section aria-labelledby="components-title">
       <h2 id="components-title">Where components belong</h2>
       <div class="compatibility-grid">
