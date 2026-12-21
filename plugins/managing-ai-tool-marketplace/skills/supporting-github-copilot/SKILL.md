@@ -18,7 +18,7 @@ files and client documentation before making changes.
   namespace. Do not assume every client supports every component.
 - Copilot CLI 1.0.128 has registered and browsed this marketplace and installed
   `summarize-changes` and `managing-ai-tool-marketplace` from local and GitHub
-  sources. Version 0.5.1 of the management plugin was installed from a local
+  sources. Version 0.6.0 of the management plugin was installed from a local
   live source and reported six skills. The new creation and import workflows
   have not been exercised. This is evidence for those plugins and that CLI
   version, not for other plugins or clients.

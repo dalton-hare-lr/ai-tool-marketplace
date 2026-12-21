@@ -12,12 +12,12 @@
     {
       "name": "git-workflows",
       "source": "./plugins/git-workflows",
-      "description": "Review and stage coherent Git changes, draft commit messages, and analyze conflicts."
+      "description": "Review and stage Git changes, draft commit messages, analyze conflicts, and rebase branches."
     },
     {
       "name": "managing-ai-tool-marketplace",
       "source": "./plugins/managing-ai-tool-marketplace",
-      "description": "Create and import plugins and maintain marketplace client compatibility."
+      "description": "Create and import plugins and skills and maintain marketplace client compatibility."
     }
   ]
 }

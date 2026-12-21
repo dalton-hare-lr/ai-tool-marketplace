@@ -5,9 +5,11 @@ For an original plugin, use the management plugin's
 skill. For a plugin copied from another GitHub repository, use
 [`importing-plugins`](../plugins/managing-ai-tool-marketplace/skills/importing-plugins/SKILL.md).
 An import is a reviewed snapshot: verify redistribution rights and preserve
-licenses and notices; document its source repository, plugin path, full commit
-SHA, tracking branch or latest-release policy, local adaptations, and update
-procedure in `MARKETPLACE-UPSTREAM.md` within the plugin. Preserve any existing
+licenses and notices; document each imported plugin or skill's name, source
+repository and path, local path, full commit SHA, tracking branch or
+latest-release policy, local adaptations, and update procedure in
+`MARKETPLACE-UPSTREAM.md` within the plugin. Preserve existing source entries
+when adding another skill. Preserve any existing
 file with that name and document an alternative if needed. On import or a
 requested update check, compare the pinned commit with the tracked upstream
 revision and ask before importing changes. Checks are not scheduled. Review

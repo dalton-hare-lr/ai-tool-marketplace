@@ -89,11 +89,20 @@ class SyncCatalogTests(unittest.TestCase):
                 source = plugin["source"]
                 self.assertEqual(source["path"] if isinstance(source, dict) else source, "./" + plugin_path)
         for name in ("staging-changes", "writing-commit-messages", "reviewing-git-changes",
-                     "analyzing-merge-conflicts"):
+                     "analyzing-merge-conflicts", "rebase-current-branch"):
             with self.subTest(skill=name):
                 skill = (SOURCE_ROOT / plugin_path / "skills" / name / "SKILL.md").read_text()
                 self.assertTrue(skill.startswith(f"---\nname: {name}\n"))
                 self.assertIn("\ndescription: ", skill.split("---", 2)[1])
+
+    def test_imported_git_skill_retains_its_license_and_provenance(self):
+        plugin = SOURCE_ROOT / "plugins/git-workflows"
+        license_text = (plugin / "skills/rebase-current-branch/LICENSE").read_text()
+        provenance = (plugin / "MARKETPLACE-UPSTREAM.md").read_text()
+        self.assertIn("Copyright GitHub, Inc.", license_text)
+        self.assertIn("skills/rebase-current-branch/SKILL.md", provenance)
+        self.assertIn("github/awesome-copilot", provenance)
+        self.assertRegex(provenance, r"\b[0-9a-f]{40}\b")
 
     def test_generates_cursor_marketplace_and_detects_drift(self):
         result = self.sync()
