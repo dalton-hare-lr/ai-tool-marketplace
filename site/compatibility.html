@@ -93,6 +93,30 @@
           <p>Portable plugins and a Cursor marketplace index are prepared; local loading and team marketplace import have not yet been tested. Marketplace options may depend on plan and configuration.</p>
           <p><a href="https://cursor.com/docs/plugins">Cursor marketplace and plugin setup ↗</a></p>
         </article>
+        <article class="compatibility-card">
+          <p class="compatibility-status">DOCUMENTED · NOT YET TESTED</p>
+          <h4><span class="client-surface">CLI · </span>OpenCode</h4>
+          <p>OpenCode v2 documents loading individual skills from local directories, including a marketplace clone; v1 documents copying skills to discovery locations. Discovery and use have not been tested; this is not marketplace plugin installation.</p>
+          <p><a href="https://opencode.ai/docs/skills/">OpenCode skills ↗</a></p>
+        </article>
+        <article class="compatibility-card">
+          <p class="compatibility-status">DOCUMENTED · NOT YET TESTED</p>
+          <h4><span class="client-surface">GUI · </span>Microsoft 365 Copilot</h4>
+          <p>Microsoft documents uploading individual skills to Copilot Chat or Agent Builder. This marketplace's skills have not been tested; plans, policies, and available tools differ.</p>
+          <p><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-skills">Agent Builder skills ↗</a><br>
+          <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/create-edit-skills-copilot">Copilot Chat skills ↗</a></p>
+        </article>
+        <article class="compatibility-card">
+          <p class="compatibility-status">MODEL PROVIDER · NOT YET TESTED</p>
+          <h4><span class="client-surface">MODEL · </span>Ollama + OpenCode</h4>
+          <p>Ollama can provide a model to OpenCode, which handles skill discovery and permissions. This combination has not been tested with the marketplace.</p>
+          <p><a href="https://docs.ollama.com/integrations/opencode">Ollama with OpenCode ↗</a></p>
+        </article>
+        <article class="compatibility-card">
+          <p class="compatibility-status">INVESTIGATING · NOT YET TESTED</p>
+          <h4><span class="client-surface">GUI · </span>Microsoft Copilot (consumer)</h4>
+          <p>Skill upload or marketplace support for personal accounts has not been established. Microsoft 365 Copilot is a separate surface; its compatibility does not establish consumer support.</p>
+        </article>
       </div>
     </section>
 
@@ -110,6 +134,12 @@ claude plugin install managing-ai-tool-marketplace@ai-tool-marketplace</code></p
       <h3>Cursor</h3>
       <p>Eligible teams can try importing this repository from <strong>Dashboard → Plugins &amp; MCPs → Team Marketplaces → Add Marketplace → Import from Repo</strong>. Cursor also documents copying a complete plugin folder into <code>~/.cursor/plugins/local/&lt;plugin-name&gt;/</code> and reloading the editor. For example, copy <code>plugins/summarize-changes/</code> from a clone to <code>~/.cursor/plugins/local/summarize-changes/</code>. Do not overwrite an existing plugin; local imports may be restricted by policy. Neither path has been tested with this repository.</p>
       <p>Cursor's public marketplace is separate and requires submission and review. See <a href="https://cursor.com/docs/plugins">Cursor's plugin documentation</a> for current requirements.</p>
+      <h3>OpenCode and Ollama</h3>
+      <p>OpenCode v2 can be configured to load individual skills from directories in a reviewed local clone. Ollama can provide a model through <code>ollama launch opencode</code>; OpenCode handles the skills. Neither setup has been tested with this repository.</p>
+      <p>See the <a href="https://github.com/dalton-hare-lr/ai-tool-marketplace/blob/main/docs/compatibility.md#opencode-and-ollama">OpenCode and Ollama setup</a> for example paths and update limitations.</p>
+      <h3>Microsoft Copilot</h3>
+      <p>Microsoft 365 Copilot documents uploading individual skill files or ZIPs; Agent Builder requires a ZIP. Review the skill, required files, and license before uploading. Uploading does not grant Git, local file, or other tool access. Availability depends on plan and policy, and this marketplace has not been tested there.</p>
+      <p>Consumer Microsoft Copilot is a separate product; its support remains unconfirmed. See <a href="https://github.com/dalton-hare-lr/ai-tool-marketplace/blob/main/docs/compatibility.md#microsoft-copilot">Microsoft Copilot compatibility</a> for details.</p>
       <p>For VS Code, add the repository in the Agent Customizations editor or configure <code>chat.plugins.marketplaces</code>, then browse in a compatible Copilot session. The example skill can also be <a href="https://github.com/dalton-hare-lr/ai-tool-marketplace#copy-the-skill-manually">copied manually</a>.</p>
       <p>Component support varies by client. The portable Agent Plugins format covers skills and MCP server configuration; agents, hooks, and other features may require client-specific packaging.</p>
       <p>See the <a href="https://github.com/dalton-hare-lr/ai-tool-marketplace/blob/main/docs/compatibility.md">compatibility documentation</a> for details and links to client references.</p>

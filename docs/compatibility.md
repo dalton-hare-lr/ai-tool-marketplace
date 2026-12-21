@@ -17,6 +17,10 @@ When updating these statuses, also update the marketplace site's
 | GUI | Claude desktop / web | Planned: marketplace registration, plugin installation, skill discovery and updates have not been tested in Claude Code desktop, Cowork, or web chat. Component support and access differ by surface. |
 | GUI | Cursor editor | Portable plugins and a Cursor marketplace index are prepared; local loading and team marketplace import have not been tested. Marketplace options may depend on plan and configuration. |
 | GUI | ChatGPT desktop / web | Repository-scoped marketplace index and portable plugin manifests prepared for the documented desktop format. Discovery, installation, skill use, and updates have not been tested in ChatGPT; web uploads are also untested. Public directory submission is separate. |
+| CLI | OpenCode | OpenCode v2 documents loading skill directories from configured local paths; v1 documents copying skills into discovery locations. Discovery, execution, and updates have not been tested with this repository. This is skill loading, not marketplace plugin installation. |
+| GUI | Microsoft 365 Copilot | Microsoft documents uploading individual skills to Copilot Chat or a declarative agent. This repository's skills and uploads have not been tested; access, plan, administrator policy, and execution capabilities may differ. |
+| Model provider | Ollama | Ollama can provide models to OpenCode, which loads skills; neither this integration nor skill execution has been tested. Ollama itself is not a marketplace client in this workflow. |
+| GUI | Microsoft Copilot (consumer) | Investigating: direct skill upload or marketplace support for personal accounts has not been established or tested. Microsoft 365 Copilot documentation does not establish consumer support. |
 
 A CLI can also be interactive. Status applies to the specific interface and
 version tested, not automatically to other surfaces of the same product. The
@@ -66,6 +70,58 @@ installation. Local imports may be restricted by organization policy, and
 neither path has been tested with this repository.
 Cursor's public marketplace requires a separate submission and review.
 
+### OpenCode and Ollama
+
+Clone this repository and review the desired skills. OpenCode v2 documents local
+skill source directories configured in `opencode.json`. For example, merge
+these entries into the existing configuration, replacing the paths with the
+absolute path to your clone (do not overwrite existing configuration):
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    "/absolute/path/to/ai-tool-marketplace/plugins/summarize-changes/skills",
+    "/absolute/path/to/ai-tool-marketplace/plugins/git-workflows/skills",
+    "/absolute/path/to/ai-tool-marketplace/plugins/managing-ai-tool-marketplace/skills"
+  ]
+}
+```
+
+OpenCode discovers individual skills, not this repository's plugin bundles.
+The paths reference the live clone; updates require pulling and reviewing
+changes in that clone. Existing skill sources and permissions still apply, and
+other sources may define the same skill name. Alternatively, copy a complete
+skill directory into `.opencode/skills/` in your project without overwriting an
+existing skill, preserving applicable licenses and notices; a copy must be
+updated separately. The documented v1 approach uses discovery locations
+such as `.opencode/skills/`, rather than the v2 configuration shown above.
+These approaches have not been tested in OpenCode.
+
+Ollama documents `ollama launch opencode` for using an Ollama model with
+OpenCode without overwriting its configuration. Configure skill sources in
+OpenCode as above; Ollama supplies the model, not skill discovery or plugin
+installation. Model capabilities, permissions, and behavior vary. This
+combination has not been tested.
+
+### Microsoft Copilot
+
+For Microsoft 365 Copilot, Microsoft documents uploading an individual
+`SKILL.md` or skill ZIP to Copilot Chat, and uploading a skill ZIP to an Agent
+Builder declarative agent. A ZIP must have `SKILL.md` at its root, with any
+required supporting files and notices. Follow Microsoft's current instructions
+for plan, policy, file, and size requirements. Review the skill and its license
+before upload. These are individual skill imports, not a connection to this
+marketplace; updates require a separate reviewed upload. Copilot Chat skill
+availability is plan-dependent, and Agent Builder has its own requirements.
+Neither path has been tested with this repository.
+
+These Git-oriented and marketplace-management skills assume access to
+repositories, Git, files, or tools that a Microsoft Copilot surface may not
+provide. Uploading instructions does not grant those capabilities. Consumer
+Microsoft Copilot is a separate surface; a compatible upload or marketplace
+path for personal accounts has not been confirmed.
+
 The example skill can also be copied manually as described in the README.
 Component support is client-specific: the portable Agent Plugins format covers
 skills and MCP server configuration, while agents, hooks, and other features
@@ -78,6 +134,10 @@ Installation references: [VS Code agent plugins](https://code.visualstudio.com/d
 [Claude Code desktop](https://code.claude.com/docs/en/desktop),
 [Cursor plugins](https://cursor.com/docs/plugins),
 [Codex plugin installation example](https://developers.openai.com/learn/developers-codex-plugin),
+[OpenCode skills](https://opencode.ai/docs/skills/),
+[Ollama with OpenCode](https://docs.ollama.com/integrations/opencode),
+[Microsoft 365 Copilot Chat skills](https://support.microsoft.com/en-us/microsoft-365-copilot/create-edit-skills-copilot),
+[Microsoft 365 Agent Builder skills](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-skills),
 [ChatGPT skills and plugins](https://learn.chatgpt.com/docs/skills-and-plugins),
 [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins), and
 [ChatGPT plugins](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).

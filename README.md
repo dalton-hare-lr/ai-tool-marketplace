@@ -43,8 +43,10 @@ host environment.
 
 ### Clients and tool formats to investigate
 
-- **Clients:** VS Code/GitHub Copilot, Cursor, Claude Code, OpenAI Codex, and
-  ChatGPT. See [client compatibility](docs/compatibility.md) for what has
+- **Clients:** VS Code/GitHub Copilot, Cursor, Claude Code, OpenAI Codex,
+  ChatGPT, OpenCode, Microsoft 365 Copilot, and consumer Microsoft Copilot.
+  Ollama can supply models to a compatible client such as OpenCode. See
+  [client compatibility](docs/compatibility.md) for limitations and what has
   actually been tested.
 - **Roadmap:** Verify marketplace and plugin support in Claude's desktop and web
   interfaces; see the [Claude GUI compatibility roadmap](docs/compatibility.md#compatibility-roadmap-claude-gui).
@@ -126,6 +128,14 @@ plugin; local imports may be restricted by policy.
 Neither method has been tested with this repository. Cursor's public
 marketplace is separate and requires submission and review.
 See [Cursor's plugin documentation](https://cursor.com/docs/plugins).
+
+OpenCode v2 can be configured to load individual skills directly from a clone;
+v1 documents copying skills to discovery locations.
+Ollama can provide a model to OpenCode. Microsoft 365 Copilot documents
+uploading individual skills rather than connecting this marketplace. These
+paths have not been tested; consumer Microsoft Copilot support remains
+unconfirmed. See [client compatibility](docs/compatibility.md) for setup,
+permissions, and limitations.
 
 ## Copy the skill manually
 
