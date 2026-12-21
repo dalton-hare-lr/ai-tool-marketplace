@@ -37,52 +37,36 @@
     </section>
 
     <section class="compatibility-section" aria-labelledby="tree-title">
-      <h2 id="tree-title">Repository map</h2>
-      <p>This abbreviated tree shows files that exist today. Each <code>SKILL.md</code> contains that skill's instructions.</p>
-      <pre tabindex="0" aria-label="Repository file tree"><code>ai-tool-marketplace/
+      <h2 id="tree-title">Repository architecture example</h2>
+      <p>This combines the repository structure with a hypothetical plugin to show how it could grow. <code>example-plugin/</code> is illustrative, not an installed plugin. The current repository map is available below.</p>
+      <pre tabindex="0" aria-label="Illustrative repository architecture"><code>ai-tool-marketplace/
 ├── catalog.json                         # Maintained catalog
 ├── plugins/
-│   ├── summarize-changes/
-│   │   ├── plugin.json                  # Generated portable manifest
-│   │   ├── .claude-plugin/plugin.json   # Generated Claude manifest
-│   │   ├── LICENSE
-│   │   └── skills/
-│   │       └── summarize-changes/SKILL.md
-│   └── managing-ai-tool-marketplace/
-│       ├── plugin.json
-│       ├── .claude-plugin/plugin.json
-│       ├── LICENSE
-│       └── skills/
-│           ├── supporting-github-copilot/SKILL.md
-│           ├── supporting-claude-code/SKILL.md
-│           ├── supporting-chatgpt/SKILL.md
-│           └── supporting-cursor/SKILL.md
+│   ├── summarize-changes/               # Existing plugin
+│   ├── managing-ai-tool-marketplace/    # Existing plugin
+│   └── example-plugin/                  # Hypothetical plugin
+│       ├── plugin.json                  # Portable manifest
+│       ├── .claude-plugin/plugin.json   # Claude manifest
+│       ├── LICENSE                      # Applicable license
+│       ├── skills/
+│       │   └── example-skill/
+│       │       ├── SKILL.md             # Skill instructions
+│       │       └── supporting files     # Scripts, templates, references
+│       ├── mcp.json                     # Optional MCP configuration
+│       └── client-specific components   # Conceptual grouping, not a path
+│           ├── agents or subagents
+│           ├── instructions or rules
+│           ├── prompts or commands
+│           └── hooks
 ├── .github/plugin/marketplace.json      # Generated Copilot index
 ├── .claude-plugin/marketplace.json      # Generated Claude index
 ├── .cursor-plugin/marketplace.json      # Generated Cursor index
-├── .agents/plugins/marketplace.json    # Generated OpenAI index
+├── .agents/plugins/marketplace.json     # Generated OpenAI index
 ├── scripts/sync_catalog.py              # Generator
 ├── docs/                                # Contributor and compatibility guides
 ├── site/                                # Marketplace website
 └── tests/                               # Generator tests</code></pre>
-    </section>
-
-    <section class="compatibility-section" aria-labelledby="example-title">
-      <h2 id="example-title">Example: a plugin with more components</h2>
-      <p>This is a hypothetical example, not the current repository. Only the skill and MCP paths shown are portable conventions; the other component locations depend on the client.</p>
-      <pre tabindex="0" aria-label="Illustrative plugin components"><code>plugins/example-plugin/
-├── plugin.json                  # Plugin manifest
-├── skills/
-│   └── example-skill/
-│       ├── SKILL.md             # Skill instructions
-│       └── supporting files     # Optional scripts, templates, references
-├── mcp.json                     # Optional MCP server configuration
-└── client-specific components   # Illustrative grouping, not a literal path
-    ├── agents or subagents
-    ├── instructions or rules
-    ├── prompts or commands
-    └── hooks</code></pre>
-      <p>These are possible component types, not requirements for every plugin. Project-level instructions may live outside a plugin, and an MCP server can run separately from its configuration. Check each client's documentation for supported components, paths, and manifest settings before adding them.</p>
+      <p>Only the skill and MCP paths shown are portable conventions; the client-specific grouping is not a literal directory. These components are optional, project-level instructions may live outside plugins, and MCP servers can run separately from their configuration. Check each client's documentation for supported components, paths, and manifest settings.</p>
     </section>
 
     <section aria-labelledby="components-title">
@@ -113,6 +97,36 @@
       <p>The website reads <code>catalog.json</code>. GitHub Pages publishes the website, the catalog, and the root license; plugin installation uses a client-supported marketplace source such as the repository, not the Pages site alone.</p>
       <p>Before adding a capability, document its requirements and expected access, review any code or server configuration, and test the actual target client. Catalog permissions are descriptive; they do not grant access or enforce a sandbox.</p>
       <p>See <a href="https://github.com/dalton-hare-lr/ai-tool-marketplace/blob/main/docs/adding-tools.md">adding plugins</a> for contributor steps, <a href="compatibility.html">compatibility</a> for test status, and the <a href="glossary.html">glossary</a> for definitions.</p>
+    </section>
+
+    <section class="compatibility-section" aria-labelledby="current-title">
+      <h2 id="current-title">Current repository map</h2>
+      <p>This abbreviated map shows files that exist today, without the hypothetical example.</p>
+      <pre tabindex="0" aria-label="Current repository file tree"><code>ai-tool-marketplace/
+├── catalog.json
+├── plugins/
+│   ├── summarize-changes/
+│   │   ├── plugin.json
+│   │   ├── .claude-plugin/plugin.json
+│   │   ├── LICENSE
+│   │   └── skills/summarize-changes/SKILL.md
+│   └── managing-ai-tool-marketplace/
+│       ├── plugin.json
+│       ├── .claude-plugin/plugin.json
+│       ├── LICENSE
+│       └── skills/
+│           ├── supporting-github-copilot/SKILL.md
+│           ├── supporting-claude-code/SKILL.md
+│           ├── supporting-chatgpt/SKILL.md
+│           └── supporting-cursor/SKILL.md
+├── .github/plugin/marketplace.json
+├── .claude-plugin/marketplace.json
+├── .cursor-plugin/marketplace.json
+├── .agents/plugins/marketplace.json
+├── scripts/sync_catalog.py
+├── docs/
+├── site/
+└── tests/</code></pre>
     </section>
   </main>
 
