@@ -5,6 +5,16 @@ a commit message, analyzing merge conflicts, rebasing a feature branch, managing
 worktrees, and bisecting regressions. They use the Git CLI; no MCP server, hook,
 or additional executable is included.
 
+| Skill | Purpose |
+| --- | --- |
+| `staging-changes` | Stage one coherent group while preserving other work. |
+| `writing-commit-messages` | Draft a message from the actual staged changes. |
+| `reviewing-git-changes` | Check selected changes for unintended content and validation gaps. |
+| `analyzing-merge-conflicts` | Explain conflicts and propose resolutions. |
+| `rebase-current-branch` | Rebase a feature branch after confirmation. |
+| `use-worktrees` | Manage approved worktrees without automatic cleanup or pushes. |
+| `regression-bisect` | Investigate regressions with approved tests in an isolated environment. |
+
 Git has one index, not separate staging areas for each proposed commit. The
 staging skill keeps unrelated changes out of the selected group and explains
 what remains. Existing staged work is preserved. The message skill describes the

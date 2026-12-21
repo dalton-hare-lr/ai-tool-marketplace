@@ -1,6 +1,6 @@
 {
   "name": "managing-ai-tool-marketplace",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Create and import plugins and skills and maintain marketplace client compatibility.",
   "license": "MIT"
 }

@@ -58,6 +58,8 @@ a [client compatibility page](https://dalton-hare-lr.github.io/ai-tool-marketpla
 and a [glossary of marketplace concepts](https://dalton-hare-lr.github.io/ai-tool-marketplace/glossary.html).
 The [architecture page](https://dalton-hare-lr.github.io/ai-tool-marketplace/architecture.html)
 explains how the repository's catalog, plugins, and components fit together.
+The [workflows page](https://dalton-hare-lr.github.io/ai-tool-marketplace/workflows.html)
+illustrates how new and imported plugins reach the marketplace.
 To preview the site locally from the repository root, stage the public files in
 a temporary directory and serve them:
 

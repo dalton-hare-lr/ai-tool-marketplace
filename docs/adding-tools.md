@@ -6,15 +6,21 @@ skill. For a plugin copied from another GitHub repository, use
 [`importing-plugins`](../plugins/managing-ai-tool-marketplace/skills/importing-plugins/SKILL.md).
 An import is a reviewed snapshot: verify redistribution rights and preserve
 licenses and notices; document each imported plugin or skill's name, source
-repository and path, local path, full commit SHA, tracking branch or
-latest-release policy, local adaptations, and update procedure in
+repository and path, local path, full commit SHA, upstream version if any,
+local plugin version at import, upstream and local license paths, tracking
+branch or latest-release policy, local adaptations, and update procedure in
 `MARKETPLACE-UPSTREAM.md` within the plugin. Preserve existing source entries
 when adding another skill. Preserve any existing
 file with that name and document an alternative if needed. On import or a
 requested update check, compare the pinned commit with the tracked upstream
 revision and ask before importing changes. Checks are not scheduled. Review
-upstream content before running it. The shared packaging and validation steps
-below apply to both.
+upstream content and adaptations against user approval requirements before
+running them. Update the plugin README for each component. For each claimed
+client, check the actual imported component end to end, including safe use and
+an update check; obtain permission for client installation and code execution.
+Report unavailable or incomplete checks, and seek user direction before
+publishing if they cannot be completed. The shared packaging and validation
+steps below apply to both.
 
 Each installable plugin lives under `plugins/<id>/`. Put portable skills in
 `skills/<skill-name>/SKILL.md` within that directory, following the

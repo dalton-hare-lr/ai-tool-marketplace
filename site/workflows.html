@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow the paths for creating or importing a plugin into the AI Tool Marketplace.">
+  <meta name="color-scheme" content="dark">
+  <title>Plugin Workflows | AI Tool Marketplace</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="AI Tool Marketplace home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>AI TOOL <strong>MARKETPLACE</strong></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="./">Catalog</a>
+        <a class="nav-link" href="compatibility.html">Compatibility</a>
+        <a class="nav-link" href="glossary.html">Glossary</a>
+        <a class="nav-link" href="architecture.html">Architecture</a>
+        <a class="header-link" href="https://github.com/dalton-hare-lr/ai-tool-marketplace">View repository <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell compatibility journey">
+    <p class="eyebrow">FROM IDEA TO MARKETPLACE</p>
+    <h1>Two paths.<br><em>One collection.</em></h1>
+    <p class="compatibility-intro">Create something new or adapt a reviewed component. Both paths meet at the same catalog, validation, and publication steps.</p>
+    <p class="journey-note">This is an illustration, not a live activity feed. The skills guide an agent; they do not automatically import, test, or publish a plugin.</p>
+
+    <section aria-labelledby="paths-title">
+      <div class="journey-heading">
+        <div>
+          <p class="eyebrow">CHOOSE A STARTING POINT</p>
+          <h2 id="paths-title">Where does it begin?</h2>
+        </div>
+        <p>Each step stays visible; the animation is decorative.</p>
+      </div>
+      <div class="journey-paths">
+        <article class="journey-path journey-create" aria-labelledby="create-title">
+          <div class="journey-path-header">
+            <span class="journey-icon" aria-hidden="true">✳</span>
+            <div><p class="eyebrow">PATH 01</p><h3 id="create-title">Write a plugin</h3></div>
+          </div>
+          <p class="journey-path-intro">Turn an idea into a new package.</p>
+          <ol class="journey-steps">
+            <li class="journey-step"><h4>Define the job</h4><p>Choose the purpose, intended clients, capabilities, and required access.</p></li>
+            <li class="journey-step"><h4>Build the components</h4><p>Create the plugin and its skills or other supported components.</p></li>
+            <li class="journey-step"><h4>Document and license</h4><p>Include the applicable license, usage, dependencies, and limitations.</p></li>
+          </ol>
+          <p class="journey-skill">GUIDED BY <code>creating-plugins</code></p>
+        </article>
+        <article class="journey-path journey-import" aria-labelledby="import-title">
+          <div class="journey-path-header">
+            <span class="journey-icon" aria-hidden="true">↗</span>
+            <div><p class="eyebrow">PATH 02</p><h3 id="import-title">Import &amp; adapt</h3></div>
+          </div>
+          <p class="journey-path-intro">Bring in a plugin or an individual skill.</p>
+          <ol class="journey-steps">
+            <li class="journey-step"><h4>Pin the source</h4><p>Select the repository, component path, and exact commit.</p></li>
+            <li class="journey-step"><h4>Review and adapt</h4><p>Check licensing, code, client support, and approval boundaries before adapting.</p></li>
+            <li class="journey-step"><h4>Credit and track</h4><p>Preserve license notices and record the source, version, changes, and update policy.</p></li>
+          </ol>
+          <p class="journey-skill">GUIDED BY <code>importing-plugins</code></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="shared-title">
+      <div class="journey-heading">
+        <div>
+          <p class="eyebrow">THE PATHS COME TOGETHER</p>
+          <h2 id="shared-title">Ready for the marketplace.</h2>
+        </div>
+        <p>One shared process, with review at every step.</p>
+      </div>
+      <ol class="journey-shared">
+        <li class="journey-step"><span class="journey-number">01</span><h3>Catalog &amp; generate</h3><p>Maintain <code>catalog.json</code>; generate client indexes and plugin manifests from it.</p></li>
+        <li class="journey-step"><span class="journey-number">02</span><h3>Review &amp; verify</h3><p>With permission, test installation and use in each claimed client, plus import update checks. Report incomplete checks.</p></li>
+        <li class="journey-step"><span class="journey-number">03</span><h3>Publish with approval</h3><p>Commit source and generated files together. Push only with explicit confirmation; clients install from a supported source.</p></li>
+      </ol>
+      <p class="journey-after">For imports, check the tracked upstream revision during import or when requested. If it changed, review the differences and ask before updating; checks are not scheduled.</p>
+    </section>
+
+    <section class="compatibility-section" aria-labelledby="learn-title">
+      <h2 id="learn-title">See the details</h2>
+      <p>Explore the <a href="architecture.html">repository architecture</a>, check <a href="compatibility.html">client compatibility</a>, or read the <a href="https://github.com/dalton-hare-lr/ai-tool-marketplace/blob/main/docs/adding-tools.md">contributor guide</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <div><span class="footer-mark" aria-hidden="true">✳</span> AI TOOL MARKETPLACE</div>
+      <span>A growing collection for the way you work. · <a href="LICENSE">MIT License</a></span>
+    </div>
+  </footer>
+</body>
+</html>

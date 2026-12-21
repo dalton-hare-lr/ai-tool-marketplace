@@ -22,7 +22,8 @@ A CLI can also be interactive. Status applies to the specific interface and
 version tested, not automatically to other surfaces of the same product. The
 creation and import skills have not been tested by carrying out their
 workflows. Git Workflows 0.3.0 and management plugin 0.6.0 have not been tested
-in other clients, and the Git workflows have not been exercised.
+in other clients, and the Git workflows have not been exercised. Git Workflows
+0.3.1 and management plugin 0.7.0 have not yet been tested in a client.
 
 ## Compatibility roadmap: Claude GUI
 

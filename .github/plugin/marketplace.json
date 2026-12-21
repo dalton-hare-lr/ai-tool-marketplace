@@ -14,14 +14,14 @@
     {
       "name": "git-workflows",
       "description": "Review and stage Git changes, draft commit messages, manage worktrees, and investigate regressions.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "source": "./plugins/git-workflows",
       "license": "MIT"
     },
     {
       "name": "managing-ai-tool-marketplace",
       "description": "Create and import plugins and skills and maintain marketplace client compatibility.",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "source": "./plugins/managing-ai-tool-marketplace",
       "license": "MIT"
     }

@@ -111,6 +111,8 @@ class SyncCatalogTests(unittest.TestCase):
                 self.assertIn(f"skills/{name}/SKILL.md", section)
                 self.assertIn(owner, section)
                 self.assertRegex(section, r"\b[0-9a-f]{40}\b")
+                self.assertIn("**Upstream license path:**", section)
+                self.assertRegex(section, r"\*\*Local package version at import:\*\* \d+\.\d+\.\d+")
 
     def test_generates_cursor_marketplace_and_detects_drift(self):
         result = self.sync()
