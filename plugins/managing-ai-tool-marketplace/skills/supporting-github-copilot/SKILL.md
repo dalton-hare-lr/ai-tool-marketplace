@@ -18,8 +18,8 @@ files and client documentation before making changes.
   namespace. Do not assume every client supports every component.
 - Copilot CLI 1.0.128 has registered and browsed this marketplace and installed
   `summarize-changes` and `managing-ai-tool-marketplace` from local and GitHub
-  sources. Version 0.3.0 of the management plugin was installed locally and
-  reported three skills. This is evidence for those plugins and that CLI version,
+  sources. Version 0.4.0 of the management plugin was installed locally and
+  reported four skills. This is evidence for those plugins and that CLI version,
   not for other plugins or clients.
 - VS Code / GitHub Copilot has documented plugin and marketplace support, but
   installation from this repository has not been verified there. Consult
@@ -50,7 +50,7 @@ files and client documentation before making changes.
 
    Include the resulting indexes and manifests with the source changes.
    `.github/plugin/marketplace.json` is the Copilot marketplace index; the
-   generator also updates the Claude and OpenAI indexes and plugin manifests.
+   generator also updates the Claude, Cursor, and OpenAI indexes and plugin manifests.
    The website reads `catalog.json`. Increment plugin versions when publishing
    updates, and test discovery, installation, and updates in each claimed client.
 

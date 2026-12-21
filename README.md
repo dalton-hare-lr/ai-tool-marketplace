@@ -19,7 +19,7 @@ and plugin manifests use the respective client formats.
 | Tool | Type | Description |
 | --- | --- | --- |
 | [summarize-changes](plugins/summarize-changes/) | Agent skill | Summarize changes in a working tree or a specified comparison. |
-| [managing-ai-tool-marketplace](plugins/managing-ai-tool-marketplace/) | Agent skills | Maintain marketplace plugins and GitHub Copilot, Claude Code, and ChatGPT compatibility. |
+| [managing-ai-tool-marketplace](plugins/managing-ai-tool-marketplace/) | Agent skills | Maintain marketplace plugins and GitHub Copilot, Claude Code, ChatGPT, and Cursor compatibility. |
 
 ## Running candidate list
 
@@ -105,6 +105,18 @@ Browse and install the desired plugin. This flow has not yet been tested with
 this repository, and availability may depend on the client and account. See
 [OpenAI's packaging guide](https://developers.openai.com/plugins/build/plugins).
 This local marketplace is separate from ChatGPT's public plugin directory.
+
+For Cursor, the repository provides a Cursor marketplace index and portable
+plugins. Eligible teams can try importing this repository from **Dashboard →
+Plugins & MCPs → Team Marketplaces → Add Marketplace → Import from Repo**.
+Alternatively, Cursor documents copying an entire plugin into
+`~/.cursor/plugins/local/<plugin-name>/` and reloading the editor. For example,
+copy `plugins/summarize-changes/` from a clone to
+`~/.cursor/plugins/local/summarize-changes/`. Do not overwrite an existing
+plugin; local imports may be restricted by policy.
+Neither method has been tested with this repository. Cursor's public
+marketplace is separate and requires submission and review.
+See [Cursor's plugin documentation](https://cursor.com/docs/plugins).
 
 ## Copy the skill manually
 

@@ -40,6 +40,7 @@ def generated_files(root, catalog):
 
     entries = []
     openai_entries = []
+    cursor_entries = []
     outputs = {}
     seen = set()
     for index, tool in enumerate(tools):
@@ -96,6 +97,11 @@ def generated_files(root, catalog):
         if "license" in portable:
             entry["license"] = portable["license"]
         entries.append(entry)
+        cursor_entries.append({
+            "name": plugin_id,
+            "source": f"./{path}",
+            "description": description,
+        })
         openai_entries.append({
             "name": plugin_id,
             "source": {"source": "local", "path": f"./{path}"},
@@ -110,6 +116,11 @@ def generated_files(root, catalog):
     }
     outputs[".github/plugin/marketplace.json"] = marketplace_index
     outputs[".claude-plugin/marketplace.json"] = marketplace_index
+    outputs[".cursor-plugin/marketplace.json"] = {
+        "name": marketplace_name,
+        "owner": {"name": owner_name},
+        "plugins": cursor_entries,
+    }
     outputs[".agents/plugins/marketplace.json"] = {
         "name": marketplace_name,
         "interface": {"displayName": display_name},

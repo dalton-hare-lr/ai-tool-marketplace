@@ -1,19 +1,20 @@
 # Client compatibility
 
-The shared catalog generates marketplace indexes for Copilot, Claude Code, and
-OpenAI clients. A generated index is not proof that every client can install or
-run every plugin.
+The shared catalog generates marketplace indexes for Copilot, Claude Code,
+Cursor, and OpenAI clients. A generated index is not proof that every client
+can install or run every plugin.
 
 When updating these statuses, also update the marketplace site's
 [`compatibility.html`](../site/compatibility.html).
 
 | Interface | Client | Current status |
 | --- | --- | --- |
-| CLI | GitHub Copilot CLI | Marketplace registration, browsing, and installation of both plugins tested from local and GitHub repositories using CLI 1.0.128. The updated management plugin 0.3.0 was installed locally and reported three skills. |
-| CLI | Claude Code CLI | Marketplace and management plugin validated; local and GitHub registration, installation, and discovery of the two management skills then available tested with Claude Code 2.1.353. The newer ChatGPT skill has not been tested. Directory-profile validation passes with MIT licenses; warnings remain for the marketplace description, plugin authors, and icons. |
+| CLI | GitHub Copilot CLI | Marketplace registration, browsing, and installation of both plugins tested from local and GitHub repositories using CLI 1.0.128. The updated management plugin 0.4.0 was installed locally and reported four skills. |
+| CLI | Claude Code CLI | Marketplace and management plugin validated; local and GitHub registration, installation, and discovery of the two management skills then available tested with Claude Code 2.1.353. The newer ChatGPT and Cursor skills have not been tested. Directory-profile validation passes with MIT licenses; warnings remain for the marketplace description, plugin authors, and icons. |
 | CLI | OpenAI Codex CLI | Repository-scoped marketplace index prepared from the documented format; discovery and installation have not yet been tested in Codex CLI. |
+| CLI | Cursor CLI | Portable plugins and a Cursor marketplace index are prepared; local loading and skill discovery have not been tested in Cursor CLI. |
 | GUI | VS Code / GitHub Copilot | Portable plugin and marketplace formats prepared; installation not yet tested in VS Code. |
-| GUI | Cursor | Portable Agent Plugins format prepared; installation and marketplace import not yet tested. Cursor marketplace options may depend on plan and configuration. |
+| GUI | Cursor editor | Portable plugins and a Cursor marketplace index are prepared; local loading and team marketplace import have not been tested. Marketplace options may depend on plan and configuration. |
 | GUI | ChatGPT desktop / web | Repository-scoped marketplace index and portable plugin manifests prepared for the documented desktop format. Discovery, installation, skill use, and updates have not been tested in ChatGPT; web uploads are also untested. Public directory submission is separate. |
 
 A CLI can also be interactive. Status applies to the specific interface and
@@ -36,6 +37,16 @@ Plugins Directory; try **AI Tool Marketplace** there. This path remains
 unverified for this repository and may depend on the client and account. Web
 plugin or skill uploads are separate options and have not been tested here.
 Plugin skills do not grant access to local repositories, Git, or Python.
+
+For Cursor, eligible teams can try importing this repository from **Dashboard →
+Plugins & MCPs → Team Marketplaces → Add Marketplace → Import from Repo**.
+Cursor also documents copying a complete plugin directory to
+`~/.cursor/plugins/local/<plugin-name>/` and reloading the editor. For example,
+copy `plugins/summarize-changes/` from a clone to
+`~/.cursor/plugins/local/summarize-changes/`. Do not overwrite an existing
+installation. Local imports may be restricted by organization policy, and
+neither path has been tested with this repository.
+Cursor's public marketplace requires a separate submission and review.
 
 The example skill can also be copied manually as described in the README.
 Component support is client-specific: the portable Agent Plugins format covers

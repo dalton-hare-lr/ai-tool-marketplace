@@ -51,8 +51,9 @@ python3 -m unittest discover -s tests
 
 Commit the generated files with the source change. The generator updates
 `.github/plugin/marketplace.json`, `.claude-plugin/marketplace.json`,
-`.agents/plugins/marketplace.json`, and each listed plugin's `plugin.json` and
-`.claude-plugin/plugin.json`. Do not edit those generated files directly.
+`.cursor-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, and each
+listed plugin's `plugin.json` and `.claude-plugin/plugin.json`. Do not edit those
+generated files directly.
 Removing a catalog entry does not remove its old directory; review and remove
 obsolete files deliberately.
 

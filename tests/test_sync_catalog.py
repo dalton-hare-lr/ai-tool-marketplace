@@ -70,6 +70,25 @@ class SyncCatalogTests(unittest.TestCase):
         self.assertTrue(skill.startswith("---\nname: supporting-chatgpt\n"))
         self.assertIn("\ndescription: ", skill.split("---", 2)[1])
 
+    def test_generates_cursor_marketplace_and_detects_drift(self):
+        result = self.sync()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        tool = self.catalog["tools"][0]
+        index = self.read_json(".cursor-plugin/marketplace.json")
+        self.assertEqual(index, {
+            "name": self.catalog["marketplace"]["name"],
+            "owner": {"name": self.catalog["marketplace"]["owner"]["name"]},
+            "plugins": [{
+                "name": tool["id"],
+                "source": "./" + tool["path"],
+                "description": tool["description"],
+            }],
+        })
+        (self.root / ".cursor-plugin/marketplace.json").write_text("{}\n")
+        result = self.sync("--check")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(".cursor-plugin/marketplace.json", result.stderr)
+
     def test_does_not_invent_license_for_other_plugins(self):
         del self.catalog["tools"][0]["license"]
         self.save_catalog()
@@ -125,6 +144,10 @@ class SyncCatalogTests(unittest.TestCase):
         index = self.read_json(".github/plugin/marketplace.json")
         self.assertEqual(index["plugins"][1]["source"], "./plugins/marketplace-manager")
         self.assertEqual(len(index["plugins"]), 2)
+        cursor = self.read_json(".cursor-plugin/marketplace.json")
+        self.assertEqual([entry["name"] for entry in cursor["plugins"]],
+                         ["summarize-changes", "marketplace-manager"])
+        self.assertEqual(cursor["plugins"][1]["source"], "./plugins/marketplace-manager")
 
     def test_rejects_invalid_catalog_before_writing(self):
         self.catalog["tools"].append(dict(self.catalog["tools"][0]))
