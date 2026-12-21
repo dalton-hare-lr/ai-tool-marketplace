@@ -12,7 +12,7 @@
     {
       "name": "git-workflows",
       "source": "./plugins/git-workflows",
-      "description": "Review and stage Git changes, draft commit messages, analyze conflicts, and rebase branches."
+      "description": "Review and stage Git changes, draft commit messages, manage worktrees, and investigate regressions."
     },
     {
       "name": "managing-ai-tool-marketplace",

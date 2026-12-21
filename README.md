@@ -19,7 +19,7 @@ and plugin manifests use the respective client formats.
 | Tool | Type | Description |
 | --- | --- | --- |
 | [summarize-changes](plugins/summarize-changes/) | Agent skill | Summarize changes in a working tree or a specified comparison. |
-| [git-workflows](plugins/git-workflows/) | Agent skills | Review and stage Git changes, draft commit messages, analyze conflicts, and rebase branches. |
+| [git-workflows](plugins/git-workflows/) | Agent skills | Review and stage Git changes, draft commit messages, manage worktrees, and investigate regressions. |
 | [managing-ai-tool-marketplace](plugins/managing-ai-tool-marketplace/) | Agent skills | Create and import plugins and skills and maintain marketplace client compatibility. |
 
 ## Running candidate list

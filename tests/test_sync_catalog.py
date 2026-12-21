@@ -89,7 +89,8 @@ class SyncCatalogTests(unittest.TestCase):
                 source = plugin["source"]
                 self.assertEqual(source["path"] if isinstance(source, dict) else source, "./" + plugin_path)
         for name in ("staging-changes", "writing-commit-messages", "reviewing-git-changes",
-                     "analyzing-merge-conflicts", "rebase-current-branch"):
+                     "analyzing-merge-conflicts", "rebase-current-branch",
+                     "use-worktrees", "regression-bisect"):
             with self.subTest(skill=name):
                 skill = (SOURCE_ROOT / plugin_path / "skills" / name / "SKILL.md").read_text()
                 self.assertTrue(skill.startswith(f"---\nname: {name}\n"))
@@ -97,12 +98,19 @@ class SyncCatalogTests(unittest.TestCase):
 
     def test_imported_git_skill_retains_its_license_and_provenance(self):
         plugin = SOURCE_ROOT / "plugins/git-workflows"
-        license_text = (plugin / "skills/rebase-current-branch/LICENSE").read_text()
         provenance = (plugin / "MARKETPLACE-UPSTREAM.md").read_text()
-        self.assertIn("Copyright GitHub, Inc.", license_text)
-        self.assertIn("skills/rebase-current-branch/SKILL.md", provenance)
-        self.assertIn("github/awesome-copilot", provenance)
-        self.assertRegex(provenance, r"\b[0-9a-f]{40}\b")
+        for name, owner, copyright_holder in (
+            ("rebase-current-branch", "github/awesome-copilot", "GitHub, Inc."),
+            ("use-worktrees", "maxedapps/agent-skills", "Maximilian Schwarzmüller"),
+            ("regression-bisect", "jmagly/aiwg", "Joe Magly"),
+        ):
+            with self.subTest(skill=name):
+                license_text = (plugin / "skills" / name / "LICENSE").read_text()
+                section = provenance.split(f"## {name}\n", 1)[1].split("\n## ", 1)[0]
+                self.assertIn(copyright_holder, license_text)
+                self.assertIn(f"skills/{name}/SKILL.md", section)
+                self.assertIn(owner, section)
+                self.assertRegex(section, r"\b[0-9a-f]{40}\b")
 
     def test_generates_cursor_marketplace_and_detects_drift(self):
         result = self.sync()
