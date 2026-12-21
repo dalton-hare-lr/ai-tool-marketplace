@@ -51,13 +51,21 @@
 │       ├── skills/
 │       │   └── example-skill/
 │       │       ├── SKILL.md             # Skill instructions
-│       │       └── supporting files     # Scripts, templates, references
+│       │       ├── scripts/             # Optional skill helpers
+│       │       └── references/          # Optional skill reference material
 │       ├── mcp.json                     # Optional MCP configuration
-│       └── client-specific components   # Conceptual grouping, not a path
-│           ├── agents or subagents
-│           ├── instructions or rules
-│           ├── prompts or commands
-│           └── hooks
+│       ├── agents/                      # Claude Code: agent Markdown
+│       │   └── reviewer.md
+│       ├── commands/                    # Claude Code: command Markdown
+│       │   └── review.md
+│       ├── hooks/
+│       │   └── hooks.json               # Claude Code: hook configuration
+│       └── com.github.copilot/          # VS Code Copilot namespace
+│           ├── agents/                  # Copilot-specific agents
+│           ├── commands/                # Copilot-specific commands
+│           ├── rules/                   # Copilot-specific rules
+│           └── hooks/
+│               └── hooks.json           # Copilot hook configuration
 ├── .github/plugin/marketplace.json      # Generated Copilot index
 ├── .claude-plugin/marketplace.json      # Generated Claude index
 ├── .cursor-plugin/marketplace.json      # Generated Cursor index
@@ -66,7 +74,17 @@
 ├── docs/                                # Contributor and compatibility guides
 ├── site/                                # Marketplace website
 └── tests/                               # Generator tests</code></pre>
-      <p>Only the skill and MCP paths shown are portable conventions; the client-specific grouping is not a literal directory. These components are optional, project-level instructions may live outside plugins, and MCP servers can run separately from their configuration. Check each client's documentation for supported components, paths, and manifest settings.</p>
+      <p>Everything inside <code>example-plugin/</code> is illustrative. The root <code>agents/</code>, <code>commands/</code>, and <code>hooks/</code> paths show Claude Code defaults; <code>com.github.copilot/</code> shows the VS Code Copilot namespace. They are not universal paths or proof that the same plugin works in both clients. Components are optional.</p>
+    </section>
+
+    <section class="compatibility-section" aria-labelledby="client-paths-title">
+      <h2 id="client-paths-title">Client-specific details</h2>
+      <p><strong>What the components do:</strong> An agent defines a specialized assistant; rules or instructions provide guidance; a command supplies a task prompt that can be invoked; and a hook responds to a client event, potentially running code. A skill packages task instructions and optional supporting material. These are different capabilities, even where clients use different names for them.</p>
+      <p><strong>Claude Code:</strong> At the plugin root, <code>agents/*.md</code> defines subagents, <code>commands/*.md</code> defines commands, and <code>hooks/hooks.json</code> configures hooks. Claude's plugin manifest is <code>.claude-plugin/plugin.json</code>. Claude also supports its own <code>.mcp.json</code> configuration; it is distinct from the portable <code>mcp.json</code>. Consult the <a href="https://code.claude.com/docs/en/plugins/components">Claude component guide</a> for formats and discovery rules.</p>
+      <p><strong>VS Code Copilot:</strong> For an Agent Plugins package, Copilot-specific agents, commands, rules, and hooks go under <code>com.github.copilot/</code>, and client-specific manifest settings go under <code>extensions.com.github.copilot</code> in the portable manifest. Consult the <a href="https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference">VS Code plugin reference</a> for supported formats and session behavior.</p>
+      <p><strong>Cursor:</strong> Portable Agent Plugins and Cursor Plugins are different formats. Cursor Plugins can include rules, agents, commands, and hooks and use <code>.cursor-plugin/plugin.json</code> inside the plugin. This repository does not currently generate that manifest. Consult the <a href="https://cursor.com/docs/plugins">Cursor plugin documentation</a> before adding Cursor-specific components.</p>
+      <p><strong>Project instructions:</strong> Files such as <code>AGENTS.md</code>, <code>CLAUDE.md</code>, and <code>.github/copilot-instructions.md</code> can apply to a project outside an installed plugin. Their discovery and scope depend on the client; they are not automatically packaged by this marketplace.</p>
+      <p>Client-specific components are not automatically created or tested here. The generator copies a catalog entry's optional <code>extensions</code> into the portable manifest; other client-specific configuration requires separate support. Review and test each intended surface, including hooks and MCP connections, before claiming support; never commit credentials.</p>
     </section>
 
     <section aria-labelledby="components-title">
