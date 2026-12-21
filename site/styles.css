@@ -83,6 +83,7 @@ input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid 
 .compatibility-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .client-pairing-note { color: var(--muted); font-size: 14px; line-height: 1.6; }
 .client-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+.client-column-heading { position: sticky; top: 0; z-index: 1; align-self: start; padding: 14px 16px; border: 1px solid var(--line); background: var(--background); }
 .client-column-heading > h3 { margin: 0 0 8px; font-size: 22px; font-weight: 500; }
 .client-column-intro { margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .client-surface { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
@@ -96,6 +97,7 @@ input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid 
 .compatibility-section strong { color: var(--text); }
 .compatibility-section p code { overflow-wrap: anywhere; }
 .compatibility-card a, .compatibility-section a, .access-note a { color: var(--accent); }
+.client-columns .compatibility-card a { scroll-margin-top: 120px; }
 .compatibility-section pre { overflow-x: auto; padding: 18px; border: 1px solid #384034; background: #1c211b; color: var(--text); font-size: 13px; line-height: 1.7; }
 footer { border-top: 1px solid var(--line); }
 .footer-inner { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 15px; color: #929b8c; font-size: 11px; letter-spacing: .03em; }
@@ -123,6 +125,7 @@ footer { border-top: 1px solid var(--line); }
   .client-columns { grid-template-columns: 1fr; }
   .client-column-heading { display: none; }
   .client-surface { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; color: var(--accent); }
+  .client-columns .compatibility-card a { scroll-margin-top: 0; }
 }
 @media (max-width: 480px) {
   .header-inner { height: auto; min-height: 70px; flex-wrap: wrap; gap: 12px; padding: 14px 0; }
