@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Follow the paths for creating or importing a plugin into the AI Tool Marketplace.">
+  <meta name="description" content="Explore the steps for creating or importing a plugin into the AI Tool Marketplace.">
   <meta name="color-scheme" content="dark">
   <title>Plugin Workflows | AI Tool Marketplace</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script src="workflows.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -28,61 +29,64 @@
 
   <main class="shell compatibility journey">
     <p class="eyebrow">FROM IDEA TO MARKETPLACE</p>
-    <h1>Two paths.<br><em>One collection.</em></h1>
-    <p class="compatibility-intro">Create something new or adapt a reviewed component. Both paths meet at the same catalog, validation, and publication steps.</p>
+    <h1>Follow the journey.<br><em>Step by step.</em></h1>
+    <p class="compatibility-intro">Explore how a new or imported plugin moves from an idea to the marketplace. Select a point or use the arrows to travel along each timeline.</p>
     <p class="journey-note">This is an illustration, not a live activity feed. The skills guide an agent; they do not automatically import, test, or publish a plugin.</p>
 
-    <section aria-labelledby="paths-title">
-      <div class="journey-heading">
-        <div>
-          <p class="eyebrow">CHOOSE A STARTING POINT</p>
-          <h2 id="paths-title">Where does it begin?</h2>
-        </div>
-        <p>Each step stays visible; the animation is decorative.</p>
+    <section class="workflow-timeline" data-timeline aria-labelledby="create-title">
+      <div class="timeline-heading">
+        <div><p class="eyebrow">PATH 01 · CREATING-PLUGINS</p><h2 id="create-title">Write a plugin</h2></div>
+        <p>Turn an idea into a new package.</p>
       </div>
-      <div class="journey-paths">
-        <article class="journey-path journey-create" aria-labelledby="create-title">
-          <div class="journey-path-header">
-            <span class="journey-icon" aria-hidden="true">✳</span>
-            <div><p class="eyebrow">PATH 01</p><h3 id="create-title">Write a plugin</h3></div>
-          </div>
-          <p class="journey-path-intro">Turn an idea into a new package.</p>
-          <ol class="journey-steps">
-            <li class="journey-step"><h4>Define the job</h4><p>Choose the purpose, intended clients, capabilities, and required access.</p></li>
-            <li class="journey-step"><h4>Build the components</h4><p>Create the plugin and its skills or other supported components.</p></li>
-            <li class="journey-step"><h4>Document and license</h4><p>Include the applicable license, usage, dependencies, and limitations.</p></li>
-          </ol>
-          <p class="journey-skill">GUIDED BY <code>creating-plugins</code></p>
-        </article>
-        <article class="journey-path journey-import" aria-labelledby="import-title">
-          <div class="journey-path-header">
-            <span class="journey-icon" aria-hidden="true">↗</span>
-            <div><p class="eyebrow">PATH 02</p><h3 id="import-title">Import &amp; adapt</h3></div>
-          </div>
-          <p class="journey-path-intro">Bring in a plugin or an individual skill.</p>
-          <ol class="journey-steps">
-            <li class="journey-step"><h4>Pin the source</h4><p>Select the repository, component path, and exact commit.</p></li>
-            <li class="journey-step"><h4>Review and adapt</h4><p>Check licensing, code, client support, and approval boundaries before adapting.</p></li>
-            <li class="journey-step"><h4>Credit and track</h4><p>Preserve license notices and record the source, version, changes, and update policy.</p></li>
-          </ol>
-          <p class="journey-skill">GUIDED BY <code>importing-plugins</code></p>
-        </article>
+      <p class="timeline-hint">Scroll sideways or select a step to explore <span aria-hidden="true">→</span></p>
+      <ol class="timeline-track" aria-label="Steps for writing a plugin">
+        <li><a class="timeline-point" href="#create-define"><span>01</span>Define the job</a></li>
+        <li><a class="timeline-point" href="#create-build"><span>02</span>Build components</a></li>
+        <li><a class="timeline-point" href="#create-document"><span>03</span>Document &amp; license</a></li>
+        <li><a class="timeline-point" href="#create-catalog"><span>04</span>Catalog &amp; generate</a></li>
+        <li><a class="timeline-point" href="#create-verify"><span>05</span>Review &amp; verify</a></li>
+        <li><a class="timeline-point" href="#create-publish"><span>06</span>Publish with approval</a></li>
+      </ol>
+      <div class="timeline-details" aria-live="polite">
+        <article id="create-define"><p class="eyebrow">STEP 01 · PLAN</p><h3>Define the job</h3><p>Choose the purpose, intended clients, capabilities, and required access.</p></article>
+        <article id="create-build"><p class="eyebrow">STEP 02 · BUILD</p><h3>Build the components</h3><p>Create the plugin and its skills or other supported components.</p></article>
+        <article id="create-document"><p class="eyebrow">STEP 03 · DOCUMENT</p><h3>Document and license</h3><p>Include the applicable license, usage, dependencies, and limitations.</p></article>
+        <article id="create-catalog"><p class="eyebrow">STEP 04 · REGISTER</p><h3>Catalog and generate</h3><p>Maintain <code>catalog.json</code>; generate client indexes and plugin manifests from it.</p></article>
+        <article id="create-verify"><p class="eyebrow">STEP 05 · VERIFY</p><h3>Review and verify</h3><p>With permission, test installation and use in each claimed client. Report incomplete checks.</p></article>
+        <article id="create-publish"><p class="eyebrow">STEP 06 · PUBLISH</p><h3>Publish with approval</h3><p>Commit source and generated files together. Push only with explicit confirmation; clients install from a supported source.</p></article>
+      </div>
+      <div class="timeline-controls" hidden>
+        <span class="timeline-status"></span>
+        <div><button type="button" data-previous aria-label="Previous step in writing a plugin">←</button><button type="button" data-next aria-label="Next step in writing a plugin">→</button></div>
       </div>
     </section>
 
-    <section aria-labelledby="shared-title">
-      <div class="journey-heading">
-        <div>
-          <p class="eyebrow">THE PATHS COME TOGETHER</p>
-          <h2 id="shared-title">Ready for the marketplace.</h2>
-        </div>
-        <p>One shared process, with review at every step.</p>
+    <section class="workflow-timeline timeline-import" data-timeline aria-labelledby="import-title">
+      <div class="timeline-heading">
+        <div><p class="eyebrow">PATH 02 · IMPORTING-PLUGINS</p><h2 id="import-title">Import &amp; adapt</h2></div>
+        <p>Bring in a reviewed plugin or an individual skill.</p>
       </div>
-      <ol class="journey-shared">
-        <li class="journey-step"><span class="journey-number">01</span><h3>Catalog &amp; generate</h3><p>Maintain <code>catalog.json</code>; generate client indexes and plugin manifests from it.</p></li>
-        <li class="journey-step"><span class="journey-number">02</span><h3>Review &amp; verify</h3><p>With permission, test installation and use in each claimed client, plus import update checks. Report incomplete checks.</p></li>
-        <li class="journey-step"><span class="journey-number">03</span><h3>Publish with approval</h3><p>Commit source and generated files together. Push only with explicit confirmation; clients install from a supported source.</p></li>
+      <p class="timeline-hint">Scroll sideways or select a step to explore <span aria-hidden="true">→</span></p>
+      <ol class="timeline-track" aria-label="Steps for importing and adapting a plugin">
+        <li><a class="timeline-point" href="#import-pin"><span>01</span>Pin the source</a></li>
+        <li><a class="timeline-point" href="#import-review"><span>02</span>Review &amp; adapt</a></li>
+        <li><a class="timeline-point" href="#import-credit"><span>03</span>Credit &amp; track</a></li>
+        <li><a class="timeline-point" href="#import-catalog"><span>04</span>Catalog &amp; generate</a></li>
+        <li><a class="timeline-point" href="#import-verify"><span>05</span>Review &amp; verify</a></li>
+        <li><a class="timeline-point" href="#import-publish"><span>06</span>Publish with approval</a></li>
       </ol>
+      <div class="timeline-details" aria-live="polite">
+        <article id="import-pin"><p class="eyebrow">STEP 01 · SOURCE</p><h3>Pin the source</h3><p>Select the repository, component path, and exact commit.</p></article>
+        <article id="import-review"><p class="eyebrow">STEP 02 · ADAPT</p><h3>Review and adapt</h3><p>Check licensing, code, client support, and approval boundaries before adapting.</p></article>
+        <article id="import-credit"><p class="eyebrow">STEP 03 · CREDIT</p><h3>Credit and track</h3><p>Preserve license notices and record the source, version, changes, and update policy.</p></article>
+        <article id="import-catalog"><p class="eyebrow">STEP 04 · REGISTER</p><h3>Catalog and generate</h3><p>Maintain <code>catalog.json</code>; generate client indexes and plugin manifests from it.</p></article>
+        <article id="import-verify"><p class="eyebrow">STEP 05 · VERIFY</p><h3>Review and verify</h3><p>With permission, test installation and use in each claimed client, plus import update checks. Report incomplete checks.</p></article>
+        <article id="import-publish"><p class="eyebrow">STEP 06 · PUBLISH</p><h3>Publish with approval</h3><p>Commit source and generated files together. Push only with explicit confirmation; clients install from a supported source.</p></article>
+      </div>
+      <div class="timeline-controls" hidden>
+        <span class="timeline-status"></span>
+        <div><button type="button" data-previous aria-label="Previous step in importing a plugin">←</button><button type="button" data-next aria-label="Next step in importing a plugin">→</button></div>
+      </div>
       <p class="journey-after">For imports, check the tracked upstream revision during import or when requested. If it changed, review the differences and ask before updating; checks are not scheduled.</p>
     </section>
 

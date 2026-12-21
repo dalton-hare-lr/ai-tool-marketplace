@@ -17,4 +17,7 @@ jobs:
       - name: Run catalog tests
         run: python3 -m unittest discover -s tests
       - name: Check website JavaScript
-        run: node --check site/app.js
+        run: |
+          node --check site/app.js
+          node --check site/workflows.js
+          node --test tests/test_workflows.js
