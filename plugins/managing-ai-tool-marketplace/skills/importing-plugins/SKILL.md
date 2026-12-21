@@ -1,21 +1,23 @@
 ---
 name: importing-plugins
-description: Import a plugin from another GitHub repository into the AI Tool Marketplace with licensing, provenance, compatibility, and safety review.
+description: Import plugins from GitHub and check recorded upstream sources for updates, with licensing, provenance, compatibility, and safety review.
 ---
 
 # Import a marketplace plugin
 
 Use this skill when asked to copy a plugin from another GitHub repository into
-this marketplace. Read `docs/adding-tools.md`, `catalog.json`, and the target
-client documentation first. This imports a reviewed snapshot, not an automatic
-upstream update or a live link to the original repository.
+this marketplace or check an imported plugin for updates. Read
+`docs/adding-tools.md`, `catalog.json`, and the target client documentation
+first. Imports are reviewed snapshots. Checks happen when this skill is invoked
+for an import or update check; they are not scheduled or automatic.
 
 ## Identify and review the source
 
 1. Obtain the source repository URL, plugin path within it, and version or
    ref. Resolve the ref to a full commit SHA and inspect that exact snapshot.
    Confirm the destination ID and intended client surfaces with the user when
-   they are unclear. Do not overwrite an existing plugin.
+   they are unclear. For a new import, do not overwrite an existing plugin;
+   use the update procedure below for an existing import.
 2. Verify redistribution and modification rights for the plugin and bundled
    dependencies, including applicable licenses, notices, attribution, and
    source or other obligations. A public repository is not necessarily licensed
@@ -32,14 +34,21 @@ upstream update or a live link to the original repository.
 
 ## Adapt and record provenance
 
-1. Copy the reviewed plugin and required license and notice files to
-   `plugins/<id>/`, retaining attribution and complying with their terms.
-   Do not copy a symlink that escapes the plugin or repository. If a necessary
-   component is outside the source path, review and license-check it separately.
-2. Document the source URL, original plugin path, full commit SHA, release
-   or ref if any, applicable licenses and notices, local changes, and update
-   procedure in the plugin's documentation. Preserve upstream documentation;
-   use a separate provenance file if needed, without overwriting existing files.
+1. For a new import, copy the reviewed plugin and required license and notice
+   files to `plugins/<id>/`, retaining attribution and complying with their
+   terms. For an update, reconcile the reviewed files using the update
+   procedure below. Do not copy a symlink that escapes the plugin or repository.
+   If a necessary component is outside the source path, review and license-check
+   it separately.
+2. Record the source repository URL, original plugin path, imported full commit
+   SHA, release or ref if any, applicable licenses and notices, local changes,
+   and update procedure in `plugins/<id>/MARKETPLACE-UPSTREAM.md`. Also record
+   the upstream tracking policy: a named branch or GitHub's latest release.
+   Confirm the policy with the user; a pinned tag or SHA alone does not identify
+   where to check for newer versions. Preserve upstream documentation and do not
+   overwrite an existing file; if that name is taken, use a distinct
+   `MARKETPLACE-UPSTREAM-<id>.md` filename and identify it in the plugin's
+   documentation.
 3. Compare upstream manifests and component discovery with this repository's
    formats before registration. `sync_catalog.py` replaces root `plugin.json`
    and `.claude-plugin/plugin.json` for cataloged plugins; preserve required
@@ -50,6 +59,33 @@ upstream update or a live link to the original repository.
    including a license only when verified. Document dependencies, expected
    access, client limitations, installation, and updates. Increment the local
    plugin version when publishing changes.
+
+## Check for upstream updates
+
+After an import and whenever asked to check an imported plugin, read its
+provenance record and resolve the recorded tracking branch or latest release to
+a full commit SHA. If the record or tracking policy is missing, ask the user to
+identify it rather than guessing. If the repository, ref, release, or recorded
+commit is inaccessible, report that the update status is unknown; do not claim
+the plugin is current.
+
+Compare the imported SHA to the newly resolved SHA. If they match, report that
+the recorded snapshot matches the tracked revision. If they differ, inspect the
+upstream changes to the plugin path and any recorded external dependencies, and
+tell the user the imported and upstream revisions, the ref or release checked,
+and whether the plugin or only other repository files changed. A changed
+repository SHA alone does not prove the plugin changed. If history was rewritten
+or the commits cannot be compared, describe the difference without claiming
+which is newer. Ask whether to import the newly resolved revision; do not change
+the installed snapshot if the user declines or does not respond.
+
+If approved, pin that exact SHA and repeat the source, license, safety,
+compatibility, and validation reviews above. Compare upstream changes against
+both the recorded import and local adaptations; preserve local and uncommitted
+changes, and ask about conflicts or removed files rather than overwriting them.
+Update provenance to the imported SHA and record the adaptations only after the
+update is completed. If the tracking ref advances during review, the reviewed
+SHA remains the target; check again separately for later changes.
 
 ## Validate and publish
 
@@ -67,5 +103,4 @@ appropriate isolated environment. Test discovery, installation, use, and
 updates for each claimed client; record versions and results and report any
 untested behavior. Update relevant documentation and include generated files
 with source changes. Do not publish or alter the user's installed plugins
-without permission. For later updates, review a newly pinned upstream commit
-and recheck licenses, local adaptations, and removed files.
+without permission.

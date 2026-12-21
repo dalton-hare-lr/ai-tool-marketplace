@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "managing-ai-tool-marketplace",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Create and import plugins and maintain marketplace client compatibility.",
   "license": "MIT"
 }
