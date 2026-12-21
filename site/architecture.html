@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how the marketplace repository organizes plugins, skills, and client indexes.">
+  <meta name="color-scheme" content="dark">
+  <title>Architecture | AI Tool Marketplace</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="AI Tool Marketplace home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>AI TOOL <strong>MARKETPLACE</strong></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="./">Catalog</a>
+        <a class="nav-link" href="compatibility.html">Compatibility</a>
+        <a class="nav-link" href="glossary.html">Glossary</a>
+        <a class="header-link" href="https://github.com/dalton-hare-lr/ai-tool-marketplace">View repository <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell compatibility">
+    <p class="eyebrow">HOW THE REPOSITORY WORKS</p>
+    <h1>Built to <em>grow.</em></h1>
+    <p class="compatibility-intro">The repository holds one shared catalog and multiple installable plugins. Each plugin can contain reusable components; client-specific indexes help clients discover those plugins.</p>
+
+    <section class="compatibility-section" aria-labelledby="structure-title">
+      <h2 id="structure-title">The layers</h2>
+      <p><strong>Repository → marketplace catalog → plugin → components.</strong> The repository is the source of the marketplace. The catalog describes plugins, each plugin is an installable package, and its components provide individual capabilities.</p>
+      <p>A client reads a compatible marketplace index to discover plugins. Clients decide how to install packages and which components they can use; being listed does not prove compatibility.</p>
+    </section>
+
+    <section class="compatibility-section" aria-labelledby="tree-title">
+      <h2 id="tree-title">Repository map</h2>
+      <p>This abbreviated tree shows files that exist today. Each <code>SKILL.md</code> contains that skill's instructions.</p>
+      <pre tabindex="0" aria-label="Repository file tree"><code>ai-tool-marketplace/
+├── catalog.json                         # Maintained catalog
+├── plugins/
+│   ├── summarize-changes/
+│   │   ├── plugin.json                  # Generated portable manifest
+│   │   ├── .claude-plugin/plugin.json   # Generated Claude manifest
+│   │   ├── LICENSE
+│   │   └── skills/
+│   │       └── summarize-changes/SKILL.md
+│   └── managing-ai-tool-marketplace/
+│       ├── plugin.json
+│       ├── .claude-plugin/plugin.json
+│       ├── LICENSE
+│       └── skills/
+│           ├── supporting-github-copilot/SKILL.md
+│           ├── supporting-claude-code/SKILL.md
+│           ├── supporting-chatgpt/SKILL.md
+│           └── supporting-cursor/SKILL.md
+├── .github/plugin/marketplace.json      # Generated Copilot index
+├── .claude-plugin/marketplace.json      # Generated Claude index
+├── .cursor-plugin/marketplace.json      # Generated Cursor index
+├── .agents/plugins/marketplace.json    # Generated OpenAI index
+├── scripts/sync_catalog.py              # Generator
+├── docs/                                # Contributor and compatibility guides
+├── site/                                # Marketplace website
+└── tests/                               # Generator tests</code></pre>
+    </section>
+
+    <section aria-labelledby="components-title">
+      <h2 id="components-title">Where components belong</h2>
+      <div class="compatibility-grid">
+        <article class="compatibility-card">
+          <h3>Plugins</h3>
+          <p>Each installable package lives at <code>plugins/&lt;plugin-id&gt;/</code>. A catalog entry points to that directory. One plugin can contain several components, and a plugin name does not have to match its skill names.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>Skills and their instructions</h3>
+          <p>Portable skills live inside a plugin at <code>skills/&lt;skill-name&gt;/SKILL.md</code>. The file describes when and how to perform a task; optional supporting files stay with the skill.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>MCP servers</h3>
+          <p>Portable MCP server configuration can be placed in <code>mcp.json</code> at the plugin root. It describes server connections; it does not automatically host a server or guarantee every client can use it. No current plugin includes an MCP configuration.</p>
+        </article>
+        <article class="compatibility-card">
+          <h3>Other instructions and components</h3>
+          <p>Project-wide instructions, prompts, agents, commands, and hooks can have client-specific locations and behavior. Add them only in paths supported by the target client; there is no universal location or automatic cross-client support for them here.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="compatibility-section" aria-labelledby="flow-title">
+      <h2 id="flow-title">From catalog to client</h2>
+      <p>Maintainers edit <code>catalog.json</code> and plugin source, then run <code>python3 scripts/sync_catalog.py</code>. The script generates the four client indexes and each plugin's portable and Claude manifests. Generated files are committed, not edited by hand.</p>
+      <p>The website reads <code>catalog.json</code>. GitHub Pages publishes the website, the catalog, and the root license; plugin installation uses a client-supported marketplace source such as the repository, not the Pages site alone.</p>
+      <p>Before adding a capability, document its requirements and expected access, review any code or server configuration, and test the actual target client. Catalog permissions are descriptive; they do not grant access or enforce a sandbox.</p>
+      <p>See <a href="https://github.com/dalton-hare-lr/ai-tool-marketplace/blob/main/docs/adding-tools.md">adding plugins</a> for contributor steps, <a href="compatibility.html">compatibility</a> for test status, and the <a href="glossary.html">glossary</a> for definitions.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <div><span class="footer-mark" aria-hidden="true">✳</span> AI TOOL MARKETPLACE</div>
+      <span>A growing collection for the way you work. · <a href="LICENSE">MIT License</a></span>
+    </div>
+  </footer>
+</body>
+</html>

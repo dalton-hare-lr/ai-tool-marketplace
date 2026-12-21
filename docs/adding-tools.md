@@ -57,6 +57,9 @@ generated files directly.
 Removing a catalog entry does not remove its old directory; review and remove
 obsolete files deliberately.
 
+When changing the repository layout or generation process, update the website's
+[`architecture.html`](../site/architecture.html) to match.
+
 Test discovery, installation, and updates in each claimed client before marking
 it supported; document the client version and limitations. Increment plugin
 versions when publishing updates. Review code and hooks, and never commit

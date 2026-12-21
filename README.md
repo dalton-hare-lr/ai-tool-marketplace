@@ -55,6 +55,8 @@ host environment.
 The static website lives in `site/` and reads the root `catalog.json`. It includes
 a [client compatibility page](https://dalton-hare-lr.github.io/ai-tool-marketplace/compatibility.html)
 and a [glossary of marketplace concepts](https://dalton-hare-lr.github.io/ai-tool-marketplace/glossary.html).
+The [architecture page](https://dalton-hare-lr.github.io/ai-tool-marketplace/architecture.html)
+explains how the repository's catalog, plugins, and components fit together.
 To preview the site locally from the repository root, stage the public files in
 a temporary directory and serve them:
 
