@@ -1,5 +1,14 @@
 # Adding plugins
 
+For an original plugin, use the management plugin's
+[`creating-plugins`](../plugins/managing-ai-tool-marketplace/skills/creating-plugins/SKILL.md)
+skill. For a plugin copied from another GitHub repository, use
+[`importing-plugins`](../plugins/managing-ai-tool-marketplace/skills/importing-plugins/SKILL.md).
+An import is a reviewed snapshot: verify redistribution rights and preserve
+licenses and notices; document its source repository, plugin path, full commit
+SHA, local adaptations, and update procedure. Review upstream content before
+running it. The shared packaging and validation steps below apply to both.
+
 Each installable plugin lives under `plugins/<id>/`. Put portable skills in
 `skills/<skill-name>/SKILL.md` within that directory, following the
 [Agent Skills specification](https://agentskills.io/specification). Portable

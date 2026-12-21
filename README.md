@@ -19,7 +19,7 @@ and plugin manifests use the respective client formats.
 | Tool | Type | Description |
 | --- | --- | --- |
 | [summarize-changes](plugins/summarize-changes/) | Agent skill | Summarize changes in a working tree or a specified comparison. |
-| [managing-ai-tool-marketplace](plugins/managing-ai-tool-marketplace/) | Agent skills | Maintain marketplace plugins and GitHub Copilot, Claude Code, ChatGPT, and Cursor compatibility. |
+| [managing-ai-tool-marketplace](plugins/managing-ai-tool-marketplace/) | Agent skills | Create and import plugins and maintain marketplace client compatibility. |
 
 ## Running candidate list
 
@@ -165,7 +165,9 @@ requirements, and available tool formats depend on the product.
 ## Add tools
 
 See [Adding tools](docs/adding-tools.md) for the catalog format and contribution
-guidelines. Review tool instructions and code before installing or running them.
+guidelines. The management plugin includes `creating-plugins` and
+`importing-plugins` skills for new and upstream-sourced plugins respectively.
+Review tool instructions and code before installing or running them.
 Keep credentials out of this repository, including MCP configuration examples.
 
 This starter does not provide automatic updates, MCP hosting, or IDE extensions.

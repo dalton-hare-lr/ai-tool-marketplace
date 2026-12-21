@@ -9,7 +9,7 @@ When updating these statuses, also update the marketplace site's
 
 | Interface | Client | Current status |
 | --- | --- | --- |
-| CLI | GitHub Copilot CLI | Marketplace registration, browsing, and installation of both plugins tested from local and GitHub repositories using CLI 1.0.128. The updated management plugin 0.4.0 was installed locally and reported four skills. |
+| CLI | GitHub Copilot CLI | Marketplace registration, browsing, and installation of both plugins tested from local and GitHub repositories using CLI 1.0.128. Management plugin 0.5.0 was installed from a local live source and reported six skills. |
 | CLI | Claude Code CLI | Marketplace and management plugin validated; local and GitHub registration, installation, and discovery of the two management skills then available tested with Claude Code 2.1.353. The newer ChatGPT and Cursor skills have not been tested. Directory-profile validation passes with MIT licenses; warnings remain for the marketplace description, plugin authors, and icons. |
 | CLI | OpenAI Codex CLI | Repository-scoped marketplace index prepared from the documented format; discovery and installation have not yet been tested in Codex CLI. |
 | CLI | Cursor CLI | Portable plugins and a Cursor marketplace index are prepared; local loading and skill discovery have not been tested in Cursor CLI. |
@@ -19,7 +19,9 @@ When updating these statuses, also update the marketplace site's
 | GUI | ChatGPT desktop / web | Repository-scoped marketplace index and portable plugin manifests prepared for the documented desktop format. Discovery, installation, skill use, and updates have not been tested in ChatGPT; web uploads are also untested. Public directory submission is separate. |
 
 A CLI can also be interactive. Status applies to the specific interface and
-version tested, not automatically to other surfaces of the same product.
+version tested, not automatically to other surfaces of the same product. The
+new creation and import skills have not been tested by carrying out their
+workflows, and management plugin 0.5.0 has not been tested in other clients.
 
 ## Compatibility roadmap: Claude GUI
 

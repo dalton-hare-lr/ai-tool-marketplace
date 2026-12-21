@@ -1,6 +1,6 @@
 {
   "name": "managing-ai-tool-marketplace",
-  "version": "0.4.0",
-  "description": "Maintain marketplace plugins and GitHub Copilot, Claude Code, ChatGPT, and Cursor compatibility.",
+  "version": "0.5.0",
+  "description": "Create and import plugins and maintain marketplace client compatibility.",
   "license": "MIT"
 }

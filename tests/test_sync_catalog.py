@@ -70,6 +70,15 @@ class SyncCatalogTests(unittest.TestCase):
         self.assertTrue(skill.startswith("---\nname: supporting-chatgpt\n"))
         self.assertIn("\ndescription: ", skill.split("---", 2)[1])
 
+    def test_plugin_authoring_skills_are_packaged_for_discovery(self):
+        catalog = json.loads((SOURCE_ROOT / "catalog.json").read_text())
+        plugin = next(tool for tool in catalog["tools"] if tool["id"] == "managing-ai-tool-marketplace")
+        for name in ("creating-plugins", "importing-plugins"):
+            with self.subTest(skill=name):
+                skill = (SOURCE_ROOT / plugin["path"] / "skills" / name / "SKILL.md").read_text()
+                self.assertTrue(skill.startswith(f"---\nname: {name}\n"))
+                self.assertIn("\ndescription: ", skill.split("---", 2)[1])
+
     def test_generates_cursor_marketplace_and_detects_drift(self):
         result = self.sync()
         self.assertEqual(result.returncode, 0, result.stderr)

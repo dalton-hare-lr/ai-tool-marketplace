@@ -24,12 +24,12 @@
       "id": "managing-ai-tool-marketplace",
       "name": "Managing AI Tool Marketplace",
       "type": "skill",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "category": "Productivity",
-      "description": "Maintain marketplace plugins and GitHub Copilot, Claude Code, ChatGPT, and Cursor compatibility.",
+      "description": "Create and import plugins and maintain marketplace client compatibility.",
       "license": "MIT",
-      "requirements": ["Python 3.9+", "Git", "The relevant client for installation checks"],
-      "permissions": ["Read and update marketplace files when requested"],
+      "requirements": ["Python 3.9+", "Git", "Access to source repositories for imports", "The relevant client for installation checks"],
+      "permissions": ["Read and update marketplace files when requested", "Read source repositories and licensing information when importing"],
       "path": "plugins/managing-ai-tool-marketplace"
     }
   ]

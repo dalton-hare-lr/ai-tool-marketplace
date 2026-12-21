@@ -12,7 +12,7 @@
     {
       "name": "managing-ai-tool-marketplace",
       "source": "./plugins/managing-ai-tool-marketplace",
-      "description": "Maintain marketplace plugins and GitHub Copilot, Claude Code, ChatGPT, and Cursor compatibility."
+      "description": "Create and import plugins and maintain marketplace client compatibility."
     }
   ]
 }
