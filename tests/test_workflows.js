@@ -18,6 +18,7 @@ function setup({ hash = "", reducedMotion = false } = {}) {
     };
   }
   const panels = ["one", "two", "three"].map((id) => ({ id, hidden: false }));
+  panels[1].dataset = { alias: "old-two" };
   const points = panels.map((panel, index) => ({
     ...element(),
     hash: `#${panel.id}`,
@@ -89,4 +90,11 @@ test("opens a linked step and respects reduced motion", () => {
   assert.equal(ui.track.lastScroll.behavior, "instant");
   ui.next.click();
   assert.equal(ui.track.lastScroll.behavior, "instant");
+});
+
+test("opens an earlier import link at its corresponding shared step", () => {
+  const ui = setup({ hash: "#old-two" });
+  assert.deepEqual(ui.panels.map((panel) => panel.hidden), [true, false, true]);
+  assert.equal(ui.points[1].attributes["aria-current"], "step");
+  assert.equal(ui.track.lastScroll.behavior, "smooth");
 });

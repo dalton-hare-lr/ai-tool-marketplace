@@ -102,7 +102,6 @@ input:focus-visible, select:focus-visible, a:focus-visible, pre[tabindex]:focus-
 .architecture-client-specific { color: #f5c97b; }
 .journey-note { max-width: 720px; margin-top: 24px; padding: 14px 18px; border-left: 2px solid #f5c97b; background: #201f18; color: #d3c7ac; font-size: 13px; line-height: 1.6; }
 .workflow-timeline { --timeline-color: var(--accent); padding: 30px; border: 1px solid #384034; background: #181d17; }
-.timeline-import { --timeline-color: #f5c97b; }
 .timeline-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
 .timeline-heading .eyebrow { color: var(--timeline-color); }
 .timeline-heading h2 { margin-bottom: 0; }
@@ -121,6 +120,12 @@ input:focus-visible, select:focus-visible, a:focus-visible, pre[tabindex]:focus-
 .timeline-details .eyebrow { color: var(--timeline-color); }
 .timeline-details h3 { margin: 0 0 10px; font-size: 21px; font-weight: 500; }
 .timeline-details article > p:last-child { max-width: 720px; margin: 0; color: #c1cbb9; font-size: 14px; line-height: 1.7; }
+.timeline-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.timeline-branches > div { padding: 16px; border: 1px solid #46533c; background: #1b211a; }
+.timeline-branches > div:last-child { border-color: #6d6042; }
+.timeline-branches h4 { margin: 0 0 8px; color: var(--accent); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.timeline-branches > div:last-child h4 { color: #f5c97b; }
+.timeline-branches p { margin: 0; color: #c1cbb9; font-size: 14px; line-height: 1.7; }
 .timeline-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
 .timeline-controls[hidden] { display: none; }
 .timeline-status { color: #aab3a4; font-size: 12px; }
@@ -160,6 +165,7 @@ footer { border-top: 1px solid var(--line); }
   .client-columns .compatibility-card a { scroll-margin-top: 0; }
   .timeline-heading { align-items: start; flex-direction: column; gap: 12px; }
   .workflow-timeline { padding: 22px; }
+  .timeline-branches { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   .header-inner { height: auto; min-height: 70px; flex-wrap: wrap; gap: 12px; padding: 14px 0; }

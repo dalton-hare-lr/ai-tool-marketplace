@@ -8,7 +8,13 @@ document.querySelectorAll("[data-timeline]").forEach((timeline) => {
   const status = controls.querySelector(".timeline-status");
   if (panels.some((panel) => !panel || !timeline.contains(panel))) return;
 
-  let current = Math.max(0, points.findIndex((point) => point.hash === location.hash));
+  function indexForHash(hash) {
+    return points.findIndex((point, index) =>
+      point.hash === hash || panels[index].dataset?.alias === hash.slice(1)
+    );
+  }
+
+  let current = Math.max(0, indexForHash(location.hash));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function select(index, scroll) {
@@ -45,9 +51,9 @@ document.querySelectorAll("[data-timeline]").forEach((timeline) => {
   previous.addEventListener("click", () => navigate(current - 1));
   next.addEventListener("click", () => navigate(current + 1));
   window.addEventListener("hashchange", () => {
-    const index = points.findIndex((point) => point.hash === location.hash);
+    const index = indexForHash(location.hash);
     if (index !== -1) select(index, true);
   });
   controls.hidden = false;
-  select(current, location.hash === points[current].hash);
+  select(current, indexForHash(location.hash) !== -1);
 });
