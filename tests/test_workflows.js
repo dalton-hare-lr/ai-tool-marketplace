@@ -17,16 +17,24 @@ function setup({ hash = "", reducedMotion = false } = {}) {
       click() { this.listeners.click({ preventDefault() {} }); }
     };
   }
-  const panels = ["one", "two", "three"].map((id) => ({ id, hidden: false }));
-  panels[1].dataset = { alias: "old-two" };
-  const points = panels.map((panel, index) => ({
+  const steps = [
+    ["create-one", 1, "create"], ["create-two", 2, "create"], ["create-three", 3, "create"],
+    ["import-one", 1, "import"], ["import-two", 2, "import"], ["import-three", 3, "import"],
+    ["shared-four", 4], ["shared-five", 5], ["shared-six", 6]
+  ];
+  const panels = steps.map(([id]) => ({ id, hidden: false }));
+  panels[6].dataset = { alias: "import-four" };
+  const points = steps.map(([id, step, branch]) => ({
     ...element(),
-    hash: `#${panel.id}`,
-    parentElement: { offsetLeft: index * 240, offsetWidth: 240 }
+    hash: `#${id}`,
+    dataset: { step: String(step), branch },
+    parentElement: { offsetLeft: (step - 1) * 240, offsetWidth: 240 }
   }));
   const track = {
+    querySelectorAll: () => points
+  };
+  const scroller = {
     clientWidth: 300,
-    querySelectorAll: () => points,
     scrollTo(options) { this.lastScroll = options; }
   };
   const previous = element();
@@ -41,7 +49,11 @@ function setup({ hash = "", reducedMotion = false } = {}) {
     })[selector]
   };
   const timeline = {
-    querySelector: (selector) => selector === ".timeline-track" ? track : controls,
+    querySelector: (selector) => ({
+      ".timeline-track": track,
+      ".timeline-scroll": scroller,
+      ".timeline-controls": controls
+    })[selector],
     contains: (panel) => panels.includes(panel)
   };
   const location = { hash };
@@ -58,43 +70,55 @@ function setup({ hash = "", reducedMotion = false } = {}) {
     history: { replaceState: (state, title, value) => { location.hash = value; } },
     window
   });
-  return { panels, points, track, previous, next, status, controls, location };
+  return {
+    panels, points, scroller, previous, next, status, controls, location,
+    visible: () => panels.filter((panel) => !panel.hidden).map((panel) => panel.id),
+    point: (id) => points.find((point) => point.hash === `#${id}`)
+  };
 }
 
 test("starts at the first step and exposes controls", () => {
   const ui = setup();
-  assert.deepEqual(ui.panels.map((panel) => panel.hidden), [false, true, true]);
+  assert.deepEqual(ui.visible(), ["create-one"]);
   assert.equal(ui.points[0].attributes["aria-current"], "step");
   assert.equal(ui.controls.hidden, false);
   assert.equal(ui.previous.disabled, true);
   assert.equal(ui.next.disabled, false);
 });
 
-test("selecting points and arrows updates the panel, position, and link", () => {
+test("import branch merges at step four and returns to the selected branch", () => {
   const ui = setup();
-  ui.points[2].click();
-  assert.deepEqual(ui.panels.map((panel) => panel.hidden), [true, true, false]);
-  assert.equal(ui.next.disabled, true);
-  assert.equal(ui.location.hash, "#three");
-  assert.equal(ui.track.lastScroll.left, 450);
+  ui.point("import-three").click();
+  assert.deepEqual(ui.visible(), ["import-three"]);
+  assert.equal(ui.location.hash, "#import-three");
+  ui.next.click();
+  assert.deepEqual(ui.visible(), ["shared-four"]);
+  assert.equal(ui.status.textContent, "Step 4 of 6 · Shared");
+  assert.equal(ui.scroller.lastScroll.left, 690);
   ui.previous.click();
-  assert.equal(ui.panels[1].hidden, false);
-  assert.equal(ui.points[2].attributes["aria-current"], undefined);
-  assert.equal(ui.status.textContent, "Step 2 of 3");
-  assert.equal(ui.location.hash, "#two");
+  assert.deepEqual(ui.visible(), ["import-three"]);
+  assert.equal(ui.status.textContent, "Step 3 of 6 · Importing");
+  assert.equal(ui.location.hash, "#import-three");
+  ui.point("create-three").click();
+  ui.next.click();
+  ui.previous.click();
+  assert.deepEqual(ui.visible(), ["create-three"]);
 });
 
 test("opens a linked step and respects reduced motion", () => {
-  const ui = setup({ hash: "#two", reducedMotion: true });
-  assert.deepEqual(ui.panels.map((panel) => panel.hidden), [true, false, true]);
-  assert.equal(ui.track.lastScroll.behavior, "instant");
+  const ui = setup({ hash: "#import-two", reducedMotion: true });
+  assert.deepEqual(ui.visible(), ["import-two"]);
+  assert.equal(ui.scroller.lastScroll.behavior, "instant");
   ui.next.click();
-  assert.equal(ui.track.lastScroll.behavior, "instant");
+  assert.deepEqual(ui.visible(), ["import-three"]);
+  assert.equal(ui.scroller.lastScroll.behavior, "instant");
 });
 
 test("opens an earlier import link at its corresponding shared step", () => {
-  const ui = setup({ hash: "#old-two" });
-  assert.deepEqual(ui.panels.map((panel) => panel.hidden), [true, false, true]);
-  assert.equal(ui.points[1].attributes["aria-current"], "step");
-  assert.equal(ui.track.lastScroll.behavior, "smooth");
+  const ui = setup({ hash: "#import-four" });
+  assert.deepEqual(ui.visible(), ["shared-four"]);
+  assert.equal(ui.point("shared-four").attributes["aria-current"], "step");
+  assert.equal(ui.scroller.lastScroll.behavior, "smooth");
+  ui.previous.click();
+  assert.deepEqual(ui.visible(), ["import-three"]);
 });
