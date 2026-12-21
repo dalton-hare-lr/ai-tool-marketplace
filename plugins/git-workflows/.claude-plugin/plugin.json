@@ -1,0 +1,6 @@
+{
+  "name": "git-workflows",
+  "version": "0.1.0",
+  "description": "Review and stage coherent Git changes, draft commit messages, and analyze conflicts.",
+  "license": "MIT"
+}

@@ -19,6 +19,7 @@ and plugin manifests use the respective client formats.
 | Tool | Type | Description |
 | --- | --- | --- |
 | [summarize-changes](plugins/summarize-changes/) | Agent skill | Summarize changes in a working tree or a specified comparison. |
+| [git-workflows](plugins/git-workflows/) | Agent skills | Review and stage coherent Git changes, draft commit messages, and analyze conflicts. |
 | [managing-ai-tool-marketplace](plugins/managing-ai-tool-marketplace/) | Agent skills | Create and import plugins and maintain marketplace client compatibility. |
 
 ## Running candidate list
@@ -80,12 +81,13 @@ configured, run **Publish marketplace** from the repository's Actions tab.
 
 ## Install a plugin
 
-For GitHub Copilot CLI, register the marketplace and install either or both
-plugins:
+For GitHub Copilot CLI, register the marketplace and install the plugins you
+need:
 
 ```sh
 copilot plugin marketplace add dalton-hare-lr/ai-tool-marketplace
 copilot plugin install summarize-changes@ai-tool-marketplace
+copilot plugin install git-workflows@ai-tool-marketplace
 copilot plugin install managing-ai-tool-marketplace@ai-tool-marketplace
 ```
 
@@ -93,6 +95,7 @@ For Claude Code:
 
 ```sh
 claude plugin marketplace add dalton-hare-lr/ai-tool-marketplace
+claude plugin install git-workflows@ai-tool-marketplace
 claude plugin install managing-ai-tool-marketplace@ai-tool-marketplace
 ```
 

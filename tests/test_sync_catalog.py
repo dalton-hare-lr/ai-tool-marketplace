@@ -79,6 +79,22 @@ class SyncCatalogTests(unittest.TestCase):
                 self.assertTrue(skill.startswith(f"---\nname: {name}\n"))
                 self.assertIn("\ndescription: ", skill.split("---", 2)[1])
 
+    def test_git_workflow_skills_are_in_all_marketplaces(self):
+        plugin_path = "plugins/git-workflows"
+        for index_path in (".github/plugin/marketplace.json", ".claude-plugin/marketplace.json",
+                           ".cursor-plugin/marketplace.json", ".agents/plugins/marketplace.json"):
+            with self.subTest(index=index_path):
+                index = json.loads((SOURCE_ROOT / index_path).read_text())
+                plugin = next(entry for entry in index["plugins"] if entry["name"] == "git-workflows")
+                source = plugin["source"]
+                self.assertEqual(source["path"] if isinstance(source, dict) else source, "./" + plugin_path)
+        for name in ("staging-changes", "writing-commit-messages", "reviewing-git-changes",
+                     "analyzing-merge-conflicts"):
+            with self.subTest(skill=name):
+                skill = (SOURCE_ROOT / plugin_path / "skills" / name / "SKILL.md").read_text()
+                self.assertTrue(skill.startswith(f"---\nname: {name}\n"))
+                self.assertIn("\ndescription: ", skill.split("---", 2)[1])
+
     def test_generates_cursor_marketplace_and_detects_drift(self):
         result = self.sync()
         self.assertEqual(result.returncode, 0, result.stderr)

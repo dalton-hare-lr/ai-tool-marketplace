@@ -9,7 +9,7 @@ When updating these statuses, also update the marketplace site's
 
 | Interface | Client | Current status |
 | --- | --- | --- |
-| CLI | GitHub Copilot CLI | Marketplace registration, browsing, and installation of both plugins tested from local and GitHub repositories using CLI 1.0.128. Management plugin 0.5.1 was installed from a local live source and reported six skills. |
+| CLI | GitHub Copilot CLI | Marketplace registration, browsing, and installation of the original two plugins tested from local and GitHub repositories using CLI 1.0.128. Management plugin 0.5.1 and Git Workflows 0.1.0 were installed from a local live source, reporting six and four skills respectively. |
 | CLI | Claude Code CLI | Marketplace and management plugin validated; local and GitHub registration, installation, and discovery of the two management skills then available tested with Claude Code 2.1.353. The newer ChatGPT and Cursor skills have not been tested. Directory-profile validation passes with MIT licenses; warnings remain for the marketplace description, plugin authors, and icons. |
 | CLI | OpenAI Codex CLI | Repository-scoped marketplace index prepared from the documented format; discovery and installation have not yet been tested in Codex CLI. |
 | CLI | Cursor CLI | Portable plugins and a Cursor marketplace index are prepared; local loading and skill discovery have not been tested in Cursor CLI. |
@@ -22,6 +22,8 @@ A CLI can also be interactive. Status applies to the specific interface and
 version tested, not automatically to other surfaces of the same product. The
 creation and import skills have not been tested by carrying out their
 workflows. Management plugin 0.5.1 has not been tested in other clients.
+Git Workflows has not been tested in other clients, and its workflows have not
+been exercised.
 
 ## Compatibility roadmap: Claude GUI
 

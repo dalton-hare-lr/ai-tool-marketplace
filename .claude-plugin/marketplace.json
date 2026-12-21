@@ -12,6 +12,13 @@
       "license": "MIT"
     },
     {
+      "name": "git-workflows",
+      "description": "Review and stage coherent Git changes, draft commit messages, and analyze conflicts.",
+      "version": "0.1.0",
+      "source": "./plugins/git-workflows",
+      "license": "MIT"
+    },
+    {
       "name": "managing-ai-tool-marketplace",
       "description": "Create and import plugins and maintain marketplace client compatibility.",
       "version": "0.5.1",

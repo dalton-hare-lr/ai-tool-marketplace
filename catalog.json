@@ -21,6 +21,18 @@
       "path": "plugins/summarize-changes"
     },
     {
+      "id": "git-workflows",
+      "name": "Git Workflows",
+      "type": "skill",
+      "version": "0.1.0",
+      "category": "Productivity",
+      "description": "Review and stage coherent Git changes, draft commit messages, and analyze conflicts.",
+      "license": "MIT",
+      "requirements": ["Git"],
+      "permissions": ["Read repository files, Git status, diffs, and history", "Stage explicitly requested changes"],
+      "path": "plugins/git-workflows"
+    },
+    {
       "id": "managing-ai-tool-marketplace",
       "name": "Managing AI Tool Marketplace",
       "type": "skill",
